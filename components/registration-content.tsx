@@ -173,7 +173,7 @@ export default function RegistrationContent() {
           <div className="bg-card border border-border/50 rounded-lg p-4 text-center">
             <CalendarDays className="w-8 h-8 text-primary mx-auto mb-2" />
             <h3 className="font-semibold mb-1">Date</h3>
-            <p className="text-sm text-muted-foreground">November 21-23, 2025</p>
+            <p className="text-sm text-muted-foreground">March 19-21, 2027</p>
           </div>
           <div className="bg-card border border-border/50 rounded-lg p-4 text-center">
             <MapPin className="w-8 h-8 text-primary mx-auto mb-2" />
@@ -445,7 +445,7 @@ export default function RegistrationContent() {
                   <div className="bg-muted/50 rounded-lg p-4 space-y-2">
                     <h3 className="font-semibold text-sm text-muted-foreground mb-3">Event Details:</h3>
                     <div className="space-y-1 text-sm">
-                      <p><span className="font-medium">Date:</span> November 21-23, 2025</p>
+                      <p><span className="font-medium">Date:</span> March 19-21, 2027</p>
                       <p><span className="font-medium">Location:</span> Hilton Toronto - Exhibition Hall</p>
                       <p><span className="font-medium">Status:</span> <span className="text-green-600 dark:text-green-400 font-medium">Confirmed</span></p>
                     </div>
