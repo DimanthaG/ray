@@ -1,15 +1,25 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/components/ui/use-toast"
-import { CalendarDays, MapPin, Clock, Building, Users, Globe } from "lucide-react"
+import { CalendarDays, MapPin, Clock, Building, Users, Globe, Images, ZoomIn, X, ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+
+const galleryImages = [
+  { src: "/images/Gallery/gem-expo-gallery-1.jpeg", alt: "Gem Exhibition Highlight 1" },
+  { src: "/images/Gallery/gem-expo-gallery-2.jpeg", alt: "Gem Exhibition Highlight 2" },
+  { src: "/images/Gallery/gem-expo-gallery-3.jpeg", alt: "Gem Exhibition Highlight 3" },
+  { src: "/images/Gallery/gem-expo-gallery-4.jpeg", alt: "Gem Exhibition Highlight 4" },
+  { src: "/images/Gallery/gem-expo-gallery-5.jpeg", alt: "Gem Exhibition Highlight 5" },
+  { src: "/images/Gallery/gem-expo-gallery-6.jpeg", alt: "Gem Exhibition Highlight 6" },
+  { src: "/images/Gallery/gem-expo-gallery-7.jpeg", alt: "Gem Exhibition Highlight 7" },
+]
 
 const countries = [
   "Afghanistan", "Albania", "Algeria", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
@@ -41,6 +51,24 @@ export default function TradeExpoRegistrationContent() {
   const [showSuccessModal, setShowSuccessModal] = useState(false)
   const [entryCode, setEntryCode] = useState('')
   const [currentStep, setCurrentStep] = useState(1)
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (selectedImageIndex === null) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImageIndex(null)
+      if (e.key === "ArrowRight") {
+        setSelectedImageIndex((prev) => (prev === null ? null : (prev + 1) % galleryImages.length))
+      }
+      if (e.key === "ArrowLeft") {
+        setSelectedImageIndex((prev) =>
+          prev === null ? null : (prev - 1 + galleryImages.length) % galleryImages.length
+        )
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [selectedImageIndex])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -75,7 +103,7 @@ export default function TradeExpoRegistrationContent() {
         exhibitionGoals: formData.get('exhibitionGoals'),
         
         // Event specific
-        eventType: 'trade_expo_2026'
+        eventType: 'trade_expo_2027'
       }
 
       // Check if all required fields are filled
@@ -166,15 +194,15 @@ export default function TradeExpoRegistrationContent() {
             className="max-w-4xl mx-auto"
           >
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Lanka Trade Expo 2026
+              Lanka Trade Expo 2027
             </h1>
             <p className="text-xl md:text-2xl mb-4">Toronto, Canada 🇨🇦</p>
-            <p className="text-lg mb-8">27 | 28 | 29 November 2026</p>
+            <p className="text-lg mb-8">19 | 20 | 21 March 2027</p>
             
             <div className="flex flex-wrap justify-center gap-8 text-sm md:text-base">
               <div className="flex items-center gap-2">
                 <CalendarDays className="h-5 w-5" />
-                <span>November 27-29, 2026</span>
+                <span>March 19-21, 2027</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-5 w-5" />
@@ -204,10 +232,10 @@ export default function TradeExpoRegistrationContent() {
               Gem & Jewelry Trade Exhibition
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
-              Canada Ceylon Gem Expo 2026
+              Canada Ceylon Gem Expo 2027
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
-              Showcasing 100% natural Sri Lankan certified gemstones, luxury jewelry, and global trade partnerships in Toronto, Canada.
+              Showcasing 100% natural Sri Lankan certified gemstones, luxury jewelry, and global trade partnerships in Toronto, Canada • March 19–21, 2027.
             </p>
           </div>
 
@@ -217,7 +245,7 @@ export default function TradeExpoRegistrationContent() {
               <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl border border-brand/30 bg-slate-950 group">
                 <Image
                   src="/Gem expo.jpg"
-                  alt="Canada Ceylon Gem Expo 2026 - Toronto, Canada"
+                  alt="Canada Ceylon Gem Expo 2027 - Toronto, Canada"
                   width={1080}
                   height={1080}
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
@@ -243,7 +271,7 @@ export default function TradeExpoRegistrationContent() {
                 <a
                   href="/Folders - VISA FOLDER.pdf"
                   target="_blank"
-                  download="VISA_FOLDER_Gem_Expo.pdf"
+                  download="Folders - VISA FOLDER.pdf"
                   className="group p-4 rounded-2xl bg-card border border-border/60 hover:border-brand/50 shadow-sm hover:shadow-glow transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
@@ -267,9 +295,9 @@ export default function TradeExpoRegistrationContent() {
 
                 {/* Download 2: Application Form */}
                 <a
-                  href="/The Gem Expo Application.pdf"
+                  href="/The Meta Expo Application.pdf"
                   target="_blank"
-                  download="The_Gem_Expo_Application.pdf"
+                  download="The Meta Expo Application.pdf"
                   className="group p-4 rounded-2xl bg-card border border-border/60 hover:border-brand/50 shadow-sm hover:shadow-glow transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
@@ -293,9 +321,9 @@ export default function TradeExpoRegistrationContent() {
 
                 {/* Download 3: Official Letter */}
                 <a
-                  href="/The Gem Expo Letter.pdf"
+                  href="/The Meta Expo Letter.pdf"
                   target="_blank"
-                  download="The_Gem_Expo_Official_Letter.pdf"
+                  download="The Meta Expo Letter.pdf"
                   className="group p-4 rounded-2xl bg-card border border-border/60 hover:border-brand/50 shadow-sm hover:shadow-glow transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
@@ -336,10 +364,10 @@ export default function TradeExpoRegistrationContent() {
               Trade & Multi-Sector Expo
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
-              Canada Ceylon Meta Expo 2026
+              Canada Ceylon Meta Expo 2027
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
-              Connecting Sri Lankan manufacturers, exporters, real estate, tea, garments, and tech innovators with North American markets.
+              Connecting Sri Lankan manufacturers, exporters, real estate, tea, garments, and tech innovators with North American markets • March 19–21, 2027.
             </p>
           </div>
 
@@ -349,7 +377,7 @@ export default function TradeExpoRegistrationContent() {
               <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl border border-cyan-500/30 bg-slate-950 group">
                 <Image
                   src="/Meta expo 1.jpg"
-                  alt="Canada Ceylon Meta Expo 2026 - Toronto, Canada"
+                  alt="Canada Ceylon Meta Expo 2027 - Toronto, Canada"
                   width={1080}
                   height={1080}
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
@@ -373,9 +401,9 @@ export default function TradeExpoRegistrationContent() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 {/* Download 1: VISA Folder Meta */}
                 <a
-                  href="/Folders - VISA FOLDER Meta.pdf"
+                  href="/Folders - VISA FOLDER.pdf"
                   target="_blank"
-                  download="VISA_FOLDER_Meta_Expo.pdf"
+                  download="Folders - VISA FOLDER.pdf"
                   className="group p-4 rounded-2xl bg-card border border-border/60 hover:border-cyan-500/50 shadow-sm hover:shadow-glow transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
@@ -453,7 +481,130 @@ export default function TradeExpoRegistrationContent() {
           </div>
         </motion.section>
 
+        {/* Divider */}
+        <div className="max-w-5xl mx-auto border-t border-border/40" />
+
+        {/* ==================== 3. EXHIBITION GALLERY SECTION ==================== */}
+        <motion.section
+          initial="initial"
+          animate="animate"
+          variants={fadeInUp}
+          className="max-w-5xl mx-auto space-y-8"
+        >
+          <div className="text-center space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold uppercase tracking-wider">
+              <Images className="w-3.5 h-3.5" />
+              <span>Exhibition Moments</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
+              Gallery
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+              Highlights and memorable moments from our international Gem & Trade Exhibitions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {galleryImages.map((img, idx) => {
+              const isWide = idx === 0 || idx === galleryImages.length - 1
+              return (
+                <button
+                  key={img.src}
+                  type="button"
+                  onClick={() => setSelectedImageIndex(idx)}
+                  className={`group relative overflow-hidden rounded-2xl border border-border/60 bg-slate-950 shadow-md hover:border-brand/50 hover:shadow-glow transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand ${
+                    isWide ? "sm:col-span-2 lg:col-span-2 aspect-[16/10]" : "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes={isWide ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                    <span className="p-2 rounded-full bg-slate-950/70 backdrop-blur-md text-white border border-white/20">
+                      <ZoomIn className="w-4 h-4" />
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        </motion.section>
+
       </div>
+
+      {/* Gallery Lightbox Modal */}
+      <AnimatePresence>
+        {selectedImageIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImageIndex(null)}
+            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedImageIndex(null)}
+              aria-label="Close gallery preview"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                setSelectedImageIndex(
+                  (selectedImageIndex - 1 + galleryImages.length) % galleryImages.length
+                )
+              }}
+              aria-label="Previous photo"
+              className="absolute left-3 sm:left-6 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+
+            <motion.div
+              key={selectedImageIndex}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl max-h-[85vh] aspect-[16/10] rounded-2xl overflow-hidden bg-slate-950 border border-white/10 shadow-2xl"
+            >
+              <Image
+                src={galleryImages[selectedImageIndex].src}
+                alt={galleryImages[selectedImageIndex].alt}
+                fill
+                sizes="100vw"
+                className="object-contain"
+                priority
+              />
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/75 text-white text-xs font-medium border border-white/10">
+                {selectedImageIndex + 1} / {galleryImages.length}
+              </div>
+            </motion.div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                setSelectedImageIndex((selectedImageIndex + 1) % galleryImages.length)
+              }}
+              aria-label="Next photo"
+              className="absolute right-3 sm:right-6 z-50 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Registration Form & Modal (COMMENTED OUT FOR NOW) */}
       {/* 
@@ -468,7 +619,7 @@ export default function TradeExpoRegistrationContent() {
             <div className="text-center mb-8">
               <h2 className="text-3xl font-bold mb-4">Registration Form</h2>
               <p className="text-muted-foreground mb-6">
-                Join us for the Lanka Trade Expo 2026 and connect with international buyers
+                Join us for the Lanka Trade Expo 2027 and connect with international buyers
               </p>
             </div>
           </div>
