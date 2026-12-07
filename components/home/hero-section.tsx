@@ -29,8 +29,8 @@ function ExpoCountdown() {
 
   useEffect(() => {
     setMounted(true)
-    // Target date for Trade & Gem Expo: November 27, 2026
-    let targetDate = new Date("2026-11-27T09:00:00").getTime()
+    // Target date for Trade & Gem Expo: March 19, 2027
+    let targetDate = new Date("2027-03-19T09:00:00").getTime()
     const now = new Date().getTime()
 
     // If target date has passed, set target to 110 days into the future
@@ -105,15 +105,15 @@ const slides = [
   {
     id: "gem-expo",
     navLabel: "Gem Expo",
-    badge: "CANADA GEM EXPO 2026",
+    badge: "CANADA GEM EXPO 2027",
     badgeIcon: Award,
-    title: "Canada Gem Expo 2026",
-    subtitle: "International Gem Exhibition • Toronto, Canada 🇨🇦 | November 27–29, 2026",
+    title: "Canada Gem Expo 2027",
+    subtitle: "International Gem Exhibition • Toronto, Canada 🇨🇦 | March 19–21, 2027",
     description: "Connecting international buyers, Sri Lankan gem exporters, tea merchants, and global trade partners in Toronto.",
-    image: "/images/hero/Gems Expo.jpg.jpeg",
+    image: "/images/hero/gem-expo-2027.jpg",
     isExpo: true,
     whatsappNumber: "94714727527", 
-    whatsappMsg: "Hi Raytronics, I am interested in the Canada Gem Expo 2026 in Toronto.",
+    whatsappMsg: "Hi Raytronics, I am interested in the Canada Gem Expo 2027 in Toronto.",
     whatsappText: "Inquire on WhatsApp",
     secondaryBtnText: "Register Online",
     secondaryBtnLink: "/register-trade-expo",
@@ -127,7 +127,7 @@ const slides = [
     titleLine2: "Certified Ceylon Gemstones & Fine Jewelry",
     subtitle: "Ethically sourced directly from Sri Lankan mines to international collectors.",
     description: "Discover unheated blue sapphires, rubies, padparadscha, and custom luxury fine jewelry exported with worldwide authentication.",
-    image: "/images/hero/Jewelary.jpg.jpeg",
+    image: "/images/hero/ray-gems-2027.jpg",
     isExpo: false,
     whatsappNumber: "94714727527", 
     whatsappMsg: "Hi Raytronics, I would like to inquire about Ray Gems precious gemstones.",
@@ -144,7 +144,7 @@ const slides = [
     titleLine2: "Global E-Commerce & Retail Marketplace",
     subtitle: "Connecting authentic Sri Lankan products with global consumers and trade distribution.",
     description: "Empowering authentic merchants with digital marketplace infrastructure, express international logistics, and retail growth.",
-    image: "/images/hero/Raymart.jpg.jpeg",
+    image: "/images/hero/ray-mart-2027.jpg",
     isExpo: false,
     whatsappNumber: "94777788275", 
     whatsappMsg: "Hi Raytronics, I am interested in Ray Mart products and marketplace partnerships.",
@@ -216,12 +216,12 @@ export function HeroSection() {
               }}
             />
 
-            {/* Light tint under the text for extra contrast, same fade as the blur */}
+            {/* Smooth dark gradient under the text for crisp readability and seamless blending */}
             <div
-              className="absolute inset-0 bg-slate-950/50"
+              className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/70 to-transparent"
               style={{
-                maskImage: "linear-gradient(to right, black 0%, black 30%, transparent 65%)",
-                WebkitMaskImage: "linear-gradient(to right, black 0%, black 30%, transparent 65%)",
+                maskImage: "linear-gradient(to right, black 0%, black 42%, transparent 72%)",
+                WebkitMaskImage: "linear-gradient(to right, black 0%, black 42%, transparent 72%)",
               }}
             />
 
