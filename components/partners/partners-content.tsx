@@ -19,7 +19,10 @@ import {
   Layers,
   Store,
   PhoneCall,
+  MapPin,
+  UserCheck,
 } from "lucide-react"
+import { companyAgents, agentDistricts } from "@/lib/agents-data"
 
 interface PartnerCategory {
   id: string
@@ -501,6 +504,58 @@ export function PartnersContent() {
               <div className="pt-2 text-xs font-bold text-indigo-500 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Start Earning Revenue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Current Regional Partners & Authorized Agents Section */}
+      <section className="py-12 md:py-16 relative z-10">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-5xl mx-auto rounded-3xl border border-brand/25 bg-card/70 backdrop-blur-xl p-8 sm:p-10 shadow-sm hover:shadow-glow transition-all duration-300 relative overflow-hidden">
+            <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
+
+            <div className="relative z-10 text-center space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand">
+                <Globe2 className="w-3.5 h-3.5" />
+                <span>Current Regional Network • Sri Lanka 🇱🇰</span>
+              </div>
+
+              <div className="space-y-2 max-w-2xl mx-auto">
+                <h3 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground tracking-tight">
+                  Our Current <span className="text-gradient">Agents &amp; Partners</span>
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Raytronics Group is actively represented across Sri Lanka by{" "}
+                  <span className="font-semibold text-foreground">{companyAgents.length} officially appointed regional agents</span>.
+                  Explore our verified representatives and their operating districts.
+                </p>
+              </div>
+
+              {/* Highlighted District Badges */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                {agentDistricts.map((district) => (
+                  <span
+                    key={district}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand/10 border border-brand/25 text-brand text-xs font-bold"
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{district}</span>
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <Link
+                  href="/agents"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand hover:bg-brand/90 text-white text-sm font-bold shadow-lg shadow-brand/25 hover:scale-[1.02] transition-all duration-300 group"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>View All Current Agents</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </div>
           </div>
