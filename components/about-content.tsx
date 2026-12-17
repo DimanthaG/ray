@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { Mail, Phone, MapPin, Sparkles, Building2, ExternalLink, Linkedin } from "lucide-react"
+import Link from "next/link"
+import { Mail, Phone, MapPin, Sparkles, Building2, ExternalLink, Linkedin, Globe, UserCheck, ArrowRight } from "lucide-react"
 import mockAgents from "@/sampledata/mockAgents"
+import { companyAgents, agentDistricts } from "@/lib/agents-data"
 import { Button } from "@/components/ui/button"
 
 const MAPS_URL =
@@ -188,6 +190,58 @@ export default function AboutContent() {
             ))}
           </div>
         </section>
+
+        {/* Our Agents Section */}
+        <motion.section
+          id="our-agents"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="max-w-5xl mx-auto rounded-3xl border border-brand/25 bg-card/70 backdrop-blur-xl p-8 sm:p-10 shadow-sm hover:shadow-glow transition-all duration-300 relative overflow-hidden"
+        >
+          <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
+
+          <div className="relative z-10 text-center space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand">
+              <Globe className="w-3.5 h-3.5" />
+              <span>Island-Wide Regional Network • Sri Lanka 🇱🇰</span>
+            </div>
+
+            <div className="space-y-2 max-w-2xl mx-auto">
+              <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
+                Our <span className="text-gradient">Agents</span>
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Raytronics Group is represented across Sri Lanka by {companyAgents.length} officially appointed
+                regional agents. Find your nearest verified representative by district.
+              </p>
+            </div>
+
+            {/* Highlighted Districts Preview */}
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              {agentDistricts.map((district) => (
+                <span
+                  key={district}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand/10 border border-brand/25 text-brand text-xs font-bold"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{district}</span>
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-2">
+              <Button asChild variant="brand-glow" size="lg" className="group">
+                <Link href="/agents" className="inline-flex items-center gap-2">
+                  <UserCheck className="w-4 h-4" />
+                  <span>View All Authorized Agents</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </motion.section>
 
         {/* Corporate Headquarters Card */}
         <motion.div

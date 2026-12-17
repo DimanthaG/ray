@@ -8,6 +8,7 @@ import { Mail, MapPin, ExternalLink, ArrowUpRight, ShieldCheck, Instagram, Faceb
 const footerLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
+  { name: "Our Agents", href: "/agents" },
   { name: "Trade Exhibitions", href: "/register-trade-expo" },
   { name: "Be Our Partner", href: "/partners" },
   { name: "Raytronics Institute", href: "/institute" },

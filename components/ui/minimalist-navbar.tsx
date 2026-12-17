@@ -115,6 +115,12 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
       icon: Target,
       description: "Our core values & future roadmap",
     },
+    {
+      name: "Our Authorized Agents",
+      href: "/agents",
+      icon: Users,
+      description: "Island-wide regional representatives across Sri Lanka",
+    },
   ]
 
   const businessDropdownItems = [
@@ -367,6 +373,22 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
                 </Link>
               </li>
 
+              {/* 6. Agents */}
+              <li>
+                <Link
+                  href="/agents"
+                  className={cn(
+                    "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5",
+                    isActivePath(pathname, "/agents")
+                      ? "text-white bg-brand shadow-md shadow-brand/25"
+                      : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
+                  )}
+                >
+                  <UserCheck className="w-3.5 h-3.5" />
+                  <span>Agents</span>
+                </Link>
+              </li>
+
               {/* 6. Media & Updates */}
               <li>
                 <Link
@@ -572,6 +594,25 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
                     <div className="flex items-center gap-3">
                       <Handshake className="w-4 h-4" />
                       <span>Be Our Partner</span>
+                    </div>
+                  </Link>
+                </li>
+
+                {/* 6. Agents */}
+                <li>
+                  <Link
+                    href="/agents"
+                    className={cn(
+                      "px-4 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-between",
+                      isActivePath(pathname, "/agents")
+                        ? "bg-brand text-white shadow-md shadow-brand/25"
+                        : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+                    )}
+                    onClick={closeMobileMenu}
+                  >
+                    <div className="flex items-center gap-3">
+                      <UserCheck className="w-4 h-4" />
+                      <span>Agents</span>
                     </div>
                   </Link>
                 </li>
