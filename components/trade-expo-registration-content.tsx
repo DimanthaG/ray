@@ -227,11 +227,9 @@ export default function TradeExpoRegistrationContent() {
           variants={fadeInUp}
           className="max-w-5xl mx-auto space-y-8"
         >
-          <div className="text-center space-y-2">
-            <span className="px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs font-bold uppercase tracking-wider">
-              Gem & Jewelry Trade Exhibition
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
+          <div className="text-center space-y-2.5">
+            <p className="eyebrow-text">Gem &amp; Jewelry Trade Exhibition</p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">
               Canada Ceylon Gem Expo 2027
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
@@ -242,7 +240,7 @@ export default function TradeExpoRegistrationContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Gem Expo Image */}
             <div className="lg:col-span-5 max-w-md mx-auto w-full">
-              <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl border border-brand/30 bg-slate-950 group">
+              <div className="relative aspect-square rounded-2xl overflow-hidden shadow-editorial border border-border bg-slate-950 group">
                 <Image
                   src="/Gem expo.jpg"
                   alt="Canada Ceylon Gem Expo 2027 - Toronto, Canada"
@@ -255,11 +253,11 @@ export default function TradeExpoRegistrationContent() {
             </div>
 
             {/* Gem Expo Downloads */}
-            <div className="lg:col-span-7 rounded-3xl bg-card/70 border border-brand/20 backdrop-blur-xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div className="lg:col-span-7 rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-editorial space-y-5">
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand">Gem Expo Documentation</span>
-                <h3 className="text-xl sm:text-2xl font-bold font-heading text-foreground">
-                  Official Downloads & Forms
+                <p className="eyebrow-text">Gem Expo Documentation</p>
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#000842]">
+                  Official Downloads &amp; Forms
                 </h3>
                 <p className="text-xs text-muted-foreground">
                   Download official visa guidelines, exhibitor application form, and invitation letter.
@@ -359,11 +357,9 @@ export default function TradeExpoRegistrationContent() {
           variants={fadeInUp}
           className="max-w-5xl mx-auto space-y-8"
         >
-          <div className="text-center space-y-2">
-            <span className="px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider">
-              Trade & Multi-Sector Expo
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
+          <div className="text-center space-y-2.5">
+            <p className="eyebrow-text">Trade &amp; Multi-Sector Expo</p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">
               Canada Ceylon Meta Expo 2027
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
@@ -374,7 +370,7 @@ export default function TradeExpoRegistrationContent() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Meta Expo Image */}
             <div className="lg:col-span-5 max-w-md mx-auto w-full">
-              <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl border border-cyan-500/30 bg-slate-950 group">
+              <div className="relative aspect-square rounded-2xl overflow-hidden shadow-editorial border border-border bg-slate-950 group">
                 <Image
                   src="/Meta expo 1.jpg"
                   alt="Canada Ceylon Meta Expo 2027 - Toronto, Canada"
@@ -387,11 +383,11 @@ export default function TradeExpoRegistrationContent() {
             </div>
 
             {/* Meta Expo Downloads */}
-            <div className="lg:col-span-7 rounded-3xl bg-card/70 border border-cyan-500/20 backdrop-blur-xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div className="lg:col-span-7 rounded-2xl bg-card border border-border p-6 sm:p-8 shadow-editorial space-y-5">
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">Meta Expo Documentation</span>
-                <h3 className="text-xl sm:text-2xl font-bold font-heading text-foreground">
-                  Official Downloads & Forms
+                <p className="eyebrow-text">Meta Expo Documentation</p>
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#000842]">
+                  Official Downloads &amp; Forms
                 </h3>
                 <p className="text-xs text-muted-foreground">
                   Download official visa guidelines, exhibitor application form, and invitation letter for Meta Expo.
@@ -491,12 +487,9 @@ export default function TradeExpoRegistrationContent() {
           variants={fadeInUp}
           className="max-w-5xl mx-auto space-y-8"
         >
-          <div className="text-center space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold uppercase tracking-wider">
-              <Images className="w-3.5 h-3.5" />
-              <span>Exhibition Moments</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
+          <div className="text-center space-y-2.5">
+            <p className="eyebrow-text">Exhibition Moments</p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">
               Gallery
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">

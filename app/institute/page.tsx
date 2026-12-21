@@ -76,37 +76,31 @@ export default function InstitutePage() {
   )}`
 
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden py-12 md:py-20">
-      {/* Ambient Glow */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[30rem] w-[min(100%,60rem)] bg-gradient-to-tr from-brand/25 via-cyan-500/20 to-amber-500/10 blur-[140px]" />
-
+    <div className="relative min-h-screen bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* 1. Hero Header */}
         <div className="text-center max-w-4xl mx-auto space-y-6 mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand shadow-sm">
-            <GraduationCap className="h-4 w-4" />
-            <span>RAYTRONICS INSTITUTE • GLOBAL EDUCATION DIVISION</span>
-          </div>
+          <p className="eyebrow-text">Raytronics Institute • Global Education Division</p>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading text-foreground tracking-tight leading-tight">
-            Your Gateway to <span className="text-gradient">World-Class Higher Education</span> &amp; Global Careers
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-[#000842] tracking-tight leading-tight">
+            Your Gateway to World-Class Higher Education &amp; Global Careers
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
             Over 30 years of trust powering Sri Lankan students toward international university admissions, scholarships, and global settlement pathways.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-3">
-            <Button asChild size="lg" className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg transition-all">
-              <a href={whatsappApplyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2.5 text-base">
-                <MessageCircle className="w-5 h-5" />
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center items-center pt-3">
+            <Button asChild size="lg" className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+              <a href={whatsappApplyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 text-base">
+                <MessageCircle className="w-4 h-4" />
                 <span>Apply for Intake</span>
               </a>
             </Button>
 
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto rounded-xl text-base border-brand/30 bg-card/60 backdrop-blur-md">
-              <a href={whatsappConsultationUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2.5">
-                <MessageCircle className="w-5 h-5 text-brand" />
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto text-base">
+              <a href={whatsappConsultationUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
+                <MessageCircle className="w-4 h-4 text-[#000842]" />
                 <span>Book Free Consultation</span>
               </a>
             </Button>
@@ -114,35 +108,33 @@ export default function InstitutePage() {
         </div>
 
         {/* 2. About Raytronics Institute (Quick Overview) */}
-        <div className="max-w-4xl mx-auto rounded-3xl bg-card/70 border border-border/60 backdrop-blur-xl p-8 sm:p-12 shadow-sm mb-20 space-y-6 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1 text-xs font-bold text-brand">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>ESTABLISHED 1993</span>
-          </div>
+        <div className="max-w-4xl mx-auto rounded-2xl bg-card border border-border p-8 sm:p-12 shadow-editorial mb-20 space-y-6 text-center">
+          <p className="eyebrow-text">Established 1993</p>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">
+          <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">
             Empowering Students Since 1993
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Raytronics Institute is the educational arm of Raytronics Group, dedicated to opening international avenues for Sri Lankan students. Backed by three decades of corporate trust, we offer end-to-end guidance for higher education—from university selection and scholarship applications to complete visa processing and post-study work pathways.
+            Raytronics Institute is the educational arm of Raytronics{" "}
+            <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span>, dedicated to opening international avenues for Sri Lankan students. Backed by three decades of corporate trust, we offer end-to-end guidance for higher education—from university selection and scholarship applications to complete visa processing and post-study work pathways.
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-border/40 text-center">
-            <div className="p-4 rounded-2xl bg-brand/5 border border-brand/10">
-              <div className="text-2xl sm:text-3xl font-extrabold text-brand font-heading">30+</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border pt-6 border-t border-border text-center">
+            <div className="px-4 py-3 md:py-1">
+              <div className="text-2xl sm:text-3xl font-bold text-[#000842] font-heading">30+</div>
               <div className="text-xs text-muted-foreground mt-1">Years of Trust</div>
             </div>
-            <div className="p-4 rounded-2xl bg-brand/5 border border-brand/10">
-              <div className="text-2xl sm:text-3xl font-extrabold text-brand font-heading">100%</div>
+            <div className="px-4 py-3 md:py-1">
+              <div className="text-2xl sm:text-3xl font-bold text-[#000842] font-heading">100%</div>
               <div className="text-xs text-muted-foreground mt-1">Visa Guidance</div>
             </div>
-            <div className="p-4 rounded-2xl bg-brand/5 border border-brand/10">
-              <div className="text-2xl sm:text-3xl font-extrabold text-brand font-heading">6+</div>
+            <div className="px-4 py-3 md:py-1">
+              <div className="text-2xl sm:text-3xl font-bold text-[#000842] font-heading">6+</div>
               <div className="text-xs text-muted-foreground mt-1">Top Destinations</div>
             </div>
-            <div className="p-4 rounded-2xl bg-brand/5 border border-brand/10">
-              <div className="text-2xl sm:text-3xl font-extrabold text-brand font-heading">PR</div>
+            <div className="px-4 py-3 md:py-1">
+              <div className="text-2xl sm:text-3xl font-bold text-[#000842] font-heading">PR</div>
               <div className="text-xs text-muted-foreground mt-1">Settlement Pathways</div>
             </div>
           </div>
@@ -150,9 +142,9 @@ export default function InstitutePage() {
 
         {/* 3. Study Destinations (Country Cards Grid) */}
         <div className="max-w-6xl mx-auto mb-20 space-y-10">
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand">GLOBAL HIGHER EDUCATION</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground">Choose Your Study Destination</h2>
+          <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+            <p className="eyebrow-text">Global Higher Education</p>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">Choose Your Study Destination</h2>
             <p className="text-sm sm:text-base text-muted-foreground">
               Direct representation and pathways to top universities across major countries.
             </p>
@@ -162,7 +154,7 @@ export default function InstitutePage() {
             {destinations.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-3xl bg-card/60 border border-border/50 backdrop-blur-xl p-6 shadow-sm hover:border-brand/40 hover:shadow-glow transition-all duration-300 flex flex-col justify-between space-y-4"
+                className="rounded-2xl bg-card border border-border p-6 shadow-editorial hover:border-[#000842]/35 hover:-translate-y-0.5 transition-[border-color,transform] duration-200 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -171,9 +163,9 @@ export default function InstitutePage() {
                       alt={`${item.country} flag`}
                       width={48}
                       height={32}
-                      className="rounded-md object-cover shadow-sm border border-border/40"
+                      className="rounded-md object-cover shadow-sm border border-border/60"
                     />
-                    <span className="px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-xs font-bold text-brand">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A4002F]">
                       {item.badge}
                     </span>
                   </div>

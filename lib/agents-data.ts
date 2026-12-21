@@ -6,6 +6,7 @@ export interface CompanyAgent {
   address: string
   district: string
   phone?: string
+  email?: string
 }
 
 export const companyAgents: CompanyAgent[] = [
@@ -14,7 +15,8 @@ export const companyAgents: CompanyAgent[] = [
     letterDate: "16/12/2026",
     title: "Mrs.",
     fullName: "Pinnaduwa Hewa Dilani Kanchana",
-    phone: "071 068 143",
+    phone: "071 068 6143",
+    email: "dilanikanchana06@gmail.com",
     address: "216/C, Eranawilla, Mitiyagoda, Ambalangoda",
     district: "Galle",
   },
@@ -24,6 +26,7 @@ export const companyAgents: CompanyAgent[] = [
     title: "Mr.",
     fullName: "Korotta Gamage Hemanatha Chandraguptha",
     phone: "077 066 3570",
+    email: "hemantha.chandraguptha@gmail.com",
     address: "187/1, Berathhuduwa Road, Gonapinuwala, Hikkaduwa",
     district: "Galle",
   },
@@ -33,6 +36,7 @@ export const companyAgents: CompanyAgent[] = [
     title: "Mrs.",
     fullName: "Dersha Agnus Mark",
     phone: "075 224 4157",
+    email: "derishmark@gmail.com",
     address: "265, Sri Sandarsanarama Mawatha, Central Junction, Kaluthara South",
     district: "Kaluthara",
   },
@@ -42,6 +46,7 @@ export const companyAgents: CompanyAgent[] = [
     title: "Mr.",
     fullName: "Abdul Jabbar Mohommad Jakkath",
     phone: "077 082 2123",
+    email: "mjakkath@gmail.com",
     address: "305A, OPD Road, Kalmunaikudy 12",
     district: "Amparai - Kalmunai",
   },
@@ -51,6 +56,7 @@ export const companyAgents: CompanyAgent[] = [
     title: "Mrs.",
     fullName: "Sinnasamy Nirmali",
     phone: "077 668 1594",
+    email: "nirmalisinnasamy@gmail.com",
     address: "No: 237 N, 3rd Lane, Wennawatta, Welampitiya",
     district: "Colombo",
   },
@@ -60,6 +66,7 @@ export const companyAgents: CompanyAgent[] = [
     title: "Mr.",
     fullName: "Sadayan Surenthiran",
     phone: "077 772 2992",
+    email: "surenthnews@gmail.com",
     address: "Global Max Networks Private Limited, No. 79, 2nd Floor, Kandasamy Kovil Road, Vavuniya",
     district: "Vavuniya",
   },
@@ -69,8 +76,49 @@ export const companyAgents: CompanyAgent[] = [
     title: "Mr.",
     fullName: "Mudiyanselage Panitha Thushara Ratnayake",
     phone: "071 531 2293",
+    email: "panitha155@gmail.com",
     address: "422/13, Sirimangalawatta, Piliyandala",
     district: "Colombo - Suburbs",
+  },
+  {
+    code: "RP008",
+    letterDate: "19/12/2026",
+    title: "Mr.",
+    fullName: "Musarak Mohamed Jeffreyn",
+    phone: "075 588 3454",
+    email: "jefrin786@gmail.com",
+    address: "182, Java Street, Kinniya-06, Trincomalee",
+    district: "Trincomalee",
+  },
+  {
+    code: "RP009",
+    letterDate: "19/12/2026",
+    title: "Mr.",
+    fullName: "Herath Bandaalage Sheronne Ivanka",
+    phone: "077 136 0058",
+    email: "sheronne.slic@gmail.com",
+    address: "596/P/7, Paththiniya Waththa, Athurugiriya",
+    district: "Colombo",
+  },
+  {
+    code: "RP010",
+    letterDate: "19/12/2026",
+    title: "Mr.",
+    fullName: "Seyyadu Mohamed Zacky",
+    phone: "070 492 2611",
+    email: "sandru793@gmail.com",
+    address: "57/2/A, Batagolladeniya, Kandy",
+    district: "Kandy",
+  },
+  {
+    code: "RP011",
+    letterDate: "21/12/2026",
+    title: "Mr.",
+    fullName: "Amila Batuwita",
+    phone: "070 343 2525",
+    email: "amilabatuwita@gmail.com",
+    address: "No. 46/A, Gamini Pura, Hatton",
+    district: "Nuwara Eliya",
   },
 ]
 

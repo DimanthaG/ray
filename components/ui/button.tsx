@@ -4,33 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-semibold cursor-pointer transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97]",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-md hover:bg-primary/90 hover:shadow-lg",
+          "bg-primary text-primary-foreground shadow-sm hover:bg-[#0b165c]",
         brand:
-          "bg-brand text-white shadow-md hover:bg-brand/90 hover:shadow-brand/25 hover:shadow-lg",
+          "bg-brand text-white shadow-sm hover:bg-[#0b165c]",
         "brand-glow":
-          "bg-gradient-to-r from-[#000842] via-[#0b186b] to-[#1d4ed8] text-white shadow-glow hover:shadow-glow-lg hover:brightness-110",
+          "bg-[#000842] text-white shadow-sm hover:bg-[#0b165c] hover:shadow-md",
         gradient:
-          "bg-gradient-to-r from-indigo-500 via-brand to-cyan-400 text-white shadow-md hover:opacity-95 hover:shadow-lg",
+          "bg-[#A4002F] text-white shadow-sm hover:bg-[#8a0027]",
         glass:
-          "bg-background/60 backdrop-blur-md border border-border/60 text-foreground hover:bg-accent/40 hover:border-brand/40 shadow-sm",
+          "bg-card border border-border text-foreground hover:bg-accent/60 hover:border-brand/30 shadow-sm",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-border/80 bg-background/50 backdrop-blur-sm text-foreground shadow-sm hover:bg-accent/50 hover:text-foreground hover:border-brand/30",
+          "border border-border bg-card text-foreground shadow-sm hover:bg-accent/60 hover:text-brand hover:border-brand/30",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent/50 hover:text-foreground",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-accent/60 hover:text-foreground",
         link: "text-brand underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-5 py-2.5",
-        sm: "h-8 rounded-lg px-3.5 text-xs",
-        lg: "h-12 rounded-xl px-8 text-base",
+        sm: "h-8 rounded-md px-3.5 text-xs",
+        lg: "h-12 rounded-lg px-7 text-sm sm:text-base",
         icon: "h-10 w-10",
       },
     },
@@ -61,4 +61,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 )
 Button.displayName = "Button"
 
-export { Button, buttonVariants } 
+export { Button, buttonVariants }

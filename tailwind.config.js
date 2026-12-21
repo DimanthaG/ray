@@ -19,6 +19,14 @@ module.exports = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         heading: ["var(--font-heading)", "system-ui", "sans-serif"],
+        "heading-now": [
+          '"Heading Now"',
+          '"HeadingNow"',
+          "var(--font-heading-now)",
+          '"Anton"',
+          "Impact",
+          "sans-serif",
+        ],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -59,6 +67,7 @@ module.exports = {
           light: "hsl(var(--brand-light))",
           dark: "hsl(var(--brand-dark))",
           glow: "hsl(var(--brand-glow))",
+          crimson: "hsl(var(--crimson))",
         },
       },
       borderRadius: {
@@ -69,10 +78,11 @@ module.exports = {
         "4xl": "2rem",
       },
       boxShadow: {
-        glow: "0 0 25px -5px rgba(37, 99, 235, 0.4)",
-        "glow-lg": "0 0 40px -10px rgba(37, 99, 235, 0.5)",
-        glass: "0 8px 32px 0 rgba(0, 0, 0, 0.08)",
-        "glass-dark": "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+        glow: "0 14px 36px -14px rgba(0, 8, 66, 0.14)",
+        "glow-lg": "0 24px 56px -18px rgba(0, 8, 66, 0.18)",
+        glass: "0 4px 20px -4px rgba(0, 8, 66, 0.06)",
+        "glass-dark": "0 6px 24px -6px rgba(0, 8, 66, 0.08)",
+        editorial: "0 1px 2px rgba(0, 8, 66, 0.04), 0 12px 32px -12px rgba(0, 8, 66, 0.08)",
       },
       keyframes: {
         "accordion-down": {

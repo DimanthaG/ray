@@ -72,24 +72,21 @@ const updates: MediaUpdateItem[] = [
 
 export default function MediaPage() {
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden py-12 md:py-20">
-      {/* Ambient Glow */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[30rem] w-[min(100%,60rem)] bg-gradient-to-tr from-brand/20 via-cyan-500/15 to-indigo-600/10 blur-[140px]" />
-
+    <div className="relative min-h-screen bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand">
-            <Newspaper className="h-4 w-4" />
-            <span>Raytronics Group Newsroom &amp; Media</span>
-          </div>
+          <p className="eyebrow-text">
+            Raytronics <span className="font-heading-now tracking-wider text-sm">GROUP</span> Newsroom &amp; Media
+          </p>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading text-foreground tracking-tight">
-            Media &amp; <span className="text-gradient">Announcements</span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-[#000842] tracking-tight">
+            Media &amp; Announcements
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Stay updated with official announcements, product highlights, and corporate updates across Raytronics Group. Click any photo to inspect in full resolution.
+            Stay updated with official announcements, product highlights, and corporate updates across Raytronics{" "}
+            <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span>. Click any photo to inspect in full resolution.
           </p>
         </div>
 

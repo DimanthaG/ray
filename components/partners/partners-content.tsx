@@ -163,31 +163,26 @@ const GENERAL_WHATSAPP_URL =
 
 export function PartnersContent() {
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden">
-      {/* Ambient Background Glows */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[32rem] w-[min(100%,70rem)] bg-gradient-to-tr from-brand/20 via-cyan-500/15 to-indigo-600/10 blur-[150px]" />
-      <div className="pointer-events-none absolute top-[40%] right-[-10%] h-[30rem] w-[35rem] bg-brand/10 blur-[140px]" />
-
+    <div className="relative min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative z-10 pt-10 pb-16 md:pt-16 md:pb-24 border-b border-border/40">
+      <section className="relative z-10 pt-14 pb-16 md:pt-20 md:pb-24 border-b border-border">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand shadow-sm">
-              <Handshake className="h-4 w-4" />
-              <span>Raytronics Group Partnership Program</span>
-            </div>
+            <p className="eyebrow-text">
+              Raytronics <span className="font-heading-now tracking-wider text-sm">GROUP</span> Partnership Program
+            </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold font-heading text-foreground tracking-tight leading-[1.1]">
-              Sell Your Products to{" "}
-              <span className="text-gradient">Local &amp; Global</span> Markets
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-[#000842] tracking-tight leading-[1.08]">
+              Sell Your Products to Local &amp; Global Markets
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-              Are you a producer, craftsman, artisan, or manufacturer? Partner
-              with <strong>Raytronics Group</strong> to scale your business. We
-              bridge Sri Lankan excellence with eager consumers at home and
-              lucrative international markets across Canada, Australia, Europe,
-              and Asia.
+              Are you a producer, craftsman, artisan, or manufacturer? Partner with{" "}
+              <strong className="text-[#000842]">
+                Raytronics <span className="font-heading-now tracking-wide font-normal">GROUP</span>
+              </strong>{" "}
+              to scale your business. We bridge Sri Lankan excellence with eager consumers at home and
+              lucrative international markets across Canada, Australia, Europe, and Asia.
             </p>
 
             {/* Hero CTAs */}
@@ -513,35 +508,29 @@ export function PartnersContent() {
       {/* Current Regional Partners & Authorized Agents Section */}
       <section className="py-12 md:py-16 relative z-10">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-5xl mx-auto rounded-3xl border border-brand/25 bg-card/70 backdrop-blur-xl p-8 sm:p-10 shadow-sm hover:shadow-glow transition-all duration-300 relative overflow-hidden">
-            <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
-            <div className="pointer-events-none absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
+          <div className="max-w-5xl mx-auto rounded-2xl border border-border bg-card p-8 sm:p-12 shadow-editorial">
+            <div className="text-center space-y-5">
+              <p className="eyebrow-text">Current Regional Network • Sri Lanka</p>
 
-            <div className="relative z-10 text-center space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand">
-                <Globe2 className="w-3.5 h-3.5" />
-                <span>Current Regional Network • Sri Lanka 🇱🇰</span>
-              </div>
-
-              <div className="space-y-2 max-w-2xl mx-auto">
-                <h3 className="text-3xl sm:text-4xl font-extrabold font-heading text-foreground tracking-tight">
-                  Our Current <span className="text-gradient">Agents &amp; Partners</span>
+              <div className="space-y-2.5 max-w-2xl mx-auto">
+                <h3 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">
+                  Our Current Agents &amp; Partners
                 </h3>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Raytronics Group is actively represented across Sri Lanka by{" "}
+                  Raytronics <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> is actively represented across Sri Lanka by{" "}
                   <span className="font-semibold text-foreground">{companyAgents.length} officially appointed regional agents</span>.
                   Explore our verified representatives and their operating districts.
                 </p>
               </div>
 
-              {/* Highlighted District Badges */}
+              {/* Clean District Coverage Tags */}
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                 {agentDistricts.map((district) => (
                   <span
                     key={district}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand/10 border border-brand/25 text-brand text-xs font-bold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-secondary border border-border text-[#000842] text-xs font-semibold"
                   >
-                    <MapPin className="w-3.5 h-3.5" />
+                    <MapPin className="w-3.5 h-3.5 text-[#A4002F]" />
                     <span>{district}</span>
                   </span>
                 ))}
@@ -550,7 +539,7 @@ export function PartnersContent() {
               <div className="pt-2">
                 <Link
                   href="/agents"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand hover:bg-brand/90 text-white text-sm font-bold shadow-lg shadow-brand/25 hover:scale-[1.02] transition-all duration-300 group"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#000842] hover:bg-[#0b165c] text-white text-sm font-semibold transition-colors duration-150 active:scale-[0.97] group"
                 >
                   <UserCheck className="w-4 h-4" />
                   <span>View All Current Agents</span>
@@ -565,16 +554,13 @@ export function PartnersContent() {
       {/* Prominent Call to Action Banner */}
       <section className="py-16 md:py-20 relative z-10">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand/90 via-cyan-900/90 to-slate-900 p-8 sm:p-12 md:p-16 text-white text-center max-w-5xl mx-auto shadow-2xl border border-white/10">
-            {/* Ambient Background Circles */}
-            <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-brand/30 blur-3xl" />
+          <div className="relative overflow-hidden rounded-2xl bg-[#000842] p-8 sm:p-12 md:p-16 text-white text-center max-w-5xl mx-auto shadow-editorial border border-white/10">
+            <div className="absolute inset-x-0 top-0 h-1 bg-[#A4002F]" />
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-4 py-1 text-xs font-bold text-white border border-white/20">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Join Our Growing Supplier Network</span>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
+                Join Our Growing Supplier Network
+              </p>
 
               <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-heading tracking-tight leading-tight">
                 Ready to Take Your Products to the Next Level?
