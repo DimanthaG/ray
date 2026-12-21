@@ -63,38 +63,27 @@ export default function ContactContent() {
   }
 
   return (
-    <div className="relative min-h-screen bg-background overflow-hidden py-12 md:py-20">
-      {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[30rem] w-[min(100%,60rem)] bg-gradient-to-tr from-brand/20 via-cyan-500/15 to-indigo-600/10 blur-[130px]" />
-
+    <div className="relative min-h-screen bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16 space-y-4 max-w-3xl mx-auto"
+          transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+          className="text-center mb-14 space-y-4 max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-1.5 text-xs font-bold text-brand">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Let&apos;s Build Something Extraordinary</span>
-          </div>
+          <p className="eyebrow-text">Direct Inquiries &amp; Consultations</p>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading text-foreground tracking-tight">
-            Get in <span className="text-gradient">Touch</span> With Us
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-[#000842] tracking-tight">
+            Get in Touch With Us
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Ready to scale your social reach, launch high-impact campaigns, or consult with our strategy team? Send us a message below.
+            Ready to explore trade exhibitions, certified Ceylon gemstones, higher education pathways, or retail partnerships? Send us a message below.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-6xl mx-auto items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto items-start">
           {/* Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 bg-card/60 border border-border/50 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-glow transition-all duration-300 relative overflow-hidden"
-          >
+          <div className="lg:col-span-7 bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-editorial">
             <div className="flex items-center gap-3 mb-6 pb-4 border-b border-border/40">
               <div className="p-2.5 rounded-2xl bg-brand/10 text-brand">
                 <MessageSquare className="w-5 h-5" />
@@ -184,17 +173,12 @@ export default function ContactContent() {
                 )}
               </Button>
             </form>
-          </motion.div>
+          </div>
 
           {/* Side Contact Cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5 space-y-6"
-          >
+          <div className="lg:col-span-5 space-y-6">
             {/* Headquarters Card */}
-            <div className="bg-card/60 border border-border/50 backdrop-blur-2xl rounded-3xl p-6 shadow-sm">
+            <div className="bg-card border border-border rounded-2xl p-6 shadow-editorial">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-2xl bg-brand/10 text-brand shrink-0">
                   <MapPin className="w-6 h-6" />
@@ -219,7 +203,7 @@ export default function ContactContent() {
             </div>
 
             {/* Email & Phone Card */}
-            <div className="bg-card/60 border border-border/50 backdrop-blur-2xl rounded-3xl p-6 shadow-sm space-y-5">
+            <div className="bg-card border border-border rounded-2xl p-6 shadow-editorial space-y-5">
               <h3 className="font-bold font-heading text-foreground">Direct Contact Info</h3>
               
               {/* Emails */}
@@ -307,9 +291,9 @@ export default function ContactContent() {
             </div>
 
             {/* Meet Team Prompt Card */}
-            <div className="bg-card/60 border border-border/50 backdrop-blur-2xl rounded-3xl p-6 shadow-sm">
+            <div className="bg-card border border-border rounded-2xl p-6 shadow-editorial">
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-2xl bg-cyan-500/10 text-cyan-500 shrink-0">
+                <div className="p-3 rounded-xl bg-secondary text-[#000842] shrink-0">
                   <Users className="w-6 h-6" />
                 </div>
                 <div className="space-y-3">
@@ -323,7 +307,7 @@ export default function ContactContent() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>

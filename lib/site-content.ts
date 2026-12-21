@@ -28,7 +28,7 @@ export const partnerLogos: PartnerLogo[] = [
   },
   {
     id: "sdcc",
-    src: "/logos/WhatsApp Image 2025-11-01 at 22.02.34_056b0870.jpg",
+    src: "/logos/SDC.jpeg",
     alt: "Skill Development Council Canada logo",
     className: "bg-black/20",
   },
@@ -36,6 +36,11 @@ export const partnerLogos: PartnerLogo[] = [
     id: "anniversary",
     src: "/logos/logo-25.png",
     alt: "25th anniversary celebration logo",
+  },
+  {
+    id: "mibd",
+    src: "/logos/mibd-logo.webp",
+    alt: "MIBD — educational partner logo",
   },
 ]
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Anton, DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { siteConfig, siteKeywords } from "./metadata";
@@ -9,14 +9,22 @@ import { Footer } from "@/components/ui/footer";
 import { cn } from "@/lib/utils";
 import { SessionProvider } from "@/components/providers/session-provider";
 
-const fontSans = Inter({
+const fontSans = DM_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
 });
 
-const fontHeading = Inter({
+const fontHeading = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-heading",
+});
+
+const fontHeadingNow = Anton({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-heading-now",
 });
 
 export const metadata: Metadata = {
@@ -71,7 +79,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn(fontSans.variable, fontHeading.variable)}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(fontSans.variable, fontHeading.variable, fontHeadingNow.variable)}
+    >
       <head />
       <body className="min-h-screen bg-background font-sans antialiased relative overflow-x-hidden selection:bg-brand/20 selection:text-brand">
         <SessionProvider>
