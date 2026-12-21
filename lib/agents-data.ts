@@ -120,6 +120,26 @@ export const companyAgents: CompanyAgent[] = [
     address: "No. 46/A, Gamini Pura, Hatton",
     district: "Nuwara Eliya",
   },
+  {
+    code: "RP012",
+    letterDate: "21/12/2026",
+    title: "Mrs.",
+    fullName: "Walisundara Mudiyanselage Padma Kumari",
+    phone: "075 553 2679",
+    email: "padmiku7@gmail.com",
+    address: "No. 145, Narangasthanna, Bokkawala",
+    district: "Kandy",
+  },
+  {
+    code: "RP013",
+    letterDate: "21/12/2026",
+    title: "Mr.",
+    fullName: "Chanuka Wishwajith Amarasinghe",
+    phone: "075 544 3263",
+    email: "wishwajithahalepola@gmail.com",
+    address: "No. 145, Narangasthanna, Bokkawala",
+    district: "Kandy",
+  },
 ]
 
 export const agentDistricts = Array.from(
