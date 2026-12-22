@@ -205,12 +205,12 @@ export default function AgentsContent() {
                       <div className="flex items-start gap-3 text-muted-foreground">
                         <div
                           className={`p-2 rounded-xl shrink-0 mt-0.5 ${
-                            agent.whatsappOnly
+                            agent.phone && agent.whatsappOnly
                               ? "bg-emerald-500/10 text-emerald-600"
                               : "bg-brand/10 text-brand"
                           }`}
                         >
-                          {agent.whatsappOnly ? (
+                          {agent.phone && agent.whatsappOnly ? (
                             <MessageCircle className="w-4 h-4" />
                           ) : (
                             <Phone className="w-4 h-4" />
@@ -218,7 +218,11 @@ export default function AgentsContent() {
                         </div>
                         <div className="space-y-0.5">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 block">
-                            {agent.whatsappOnly ? "WhatsApp Only" : "Phone Number"}
+                            {agent.phone
+                              ? agent.whatsappOnly
+                                ? "WhatsApp Only"
+                                : "Phone Number"
+                              : "Head Office"}
                           </span>
                           {agent.phone ? (
                             agent.whatsappOnly ? (

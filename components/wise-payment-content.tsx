@@ -157,7 +157,7 @@ async function generatePaymentCardPng(
   const ctx = canvas.getContext("2d")
   if (!ctx) throw new Error("Could not create canvas context")
 
-  const logo = await loadImage("/logos/06.svg")
+  const logo = await loadImage("/logos/RG Logo PNG.png")
 
   ctx.fillStyle = "#ffffff"
   ctx.fillRect(0, 0, width, height)

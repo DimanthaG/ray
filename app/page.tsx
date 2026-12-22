@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { HomePage } from "@/components/home/home-page"
 import { siteConfig, siteKeywords } from "./metadata"
 
-const homeTitle = "Digital marketing & social media"
+const homeTitle = "Raytronics Group | Certified Ceylon Gemstones, Global Education & Trade"
 const homeDescription = siteConfig.description
 
 export const metadata: Metadata = {
@@ -41,6 +41,8 @@ function jsonLdGraph() {
   const sameAs = [
     siteConfig.links.facebook,
     siteConfig.links.instagram,
+    siteConfig.links.tiktok,
+    siteConfig.links.linkedin,
     siteConfig.links.twitter,
   ].filter(Boolean)
 
@@ -50,22 +52,57 @@ function jsonLdGraph() {
       {
         "@type": "Organization",
         "@id": `${siteConfig.url}/#organization`,
-        name: siteConfig.name,
+        name: "Raytronics Group",
+        alternateName: siteConfig.name,
+        foundingDate: "1993",
         url: siteConfig.url,
         logo: {
           "@type": "ImageObject",
           url: logoUrl,
         },
         description: homeDescription,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "86 Old Kottawa Road, Mirihana",
+          addressLocality: "Nugegoda",
+          addressCountry: "LK",
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: "+94-71-472-7527",
+            contactType: "customer service",
+            areaServed: ["LK", "CA", "AE", "GB", "AU"],
+          },
+        ],
         sameAs,
       },
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         url: siteConfig.url,
-        name: siteConfig.name,
+        name: "Raytronics Group",
         description: homeDescription,
         publisher: { "@id": `${siteConfig.url}/#organization` },
+      },
+      {
+        "@type": "Event",
+        name: "Canada Trade Expo 2027",
+        startDate: "2027-03-19",
+        endDate: "2027-03-21",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
+        location: {
+          "@type": "Place",
+          name: "Toronto, Canada",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Toronto",
+            addressCountry: "CA",
+          },
+        },
+        organizer: { "@id": `${siteConfig.url}/#organization` },
+        url: `${siteConfig.url}/register-trade-expo`,
       },
     ],
   }
