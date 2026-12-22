@@ -21,13 +21,10 @@ export default function AboutContent() {
           transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
           className="text-center space-y-4 max-w-3xl mx-auto"
         >
-          <p className="eyebrow-text">
-            Raytronics <span className="font-heading-now tracking-wider text-sm">GROUP</span> Heritage
-          </p>
+          <p className="eyebrow-text">Raytronics Group Heritage</p>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-[#000842] tracking-tight">
-            About Raytronics{" "}
-            <span className="font-heading-now tracking-[0.02em] font-normal">GROUP</span>
+            About Raytronics Group
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -49,7 +46,7 @@ export default function AboutContent() {
           </h2>
 
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Established in 1993, Raytronics <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> has evolved over three decades from an IT pioneer into one of Sri Lanka’s dynamic multi-sector conglomerates. Built on an unyielding foundation of integrity, quality, and forward-thinking vision, we drive growth across international gem trade, prime real estate, retail e-commerce, and global education pathways—connecting Sri Lankan potential with global opportunities.
+            Established in 1993, Raytronics Group has evolved over three decades from an IT pioneer into one of Sri Lanka’s dynamic multi-sector conglomerates. Built on an unyielding foundation of integrity, quality, and forward-thinking vision, we drive growth across international gem trade, prime real estate, retail e-commerce, and global education pathways—connecting Sri Lankan potential with global opportunities.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border pt-6 border-t border-border text-center">
@@ -74,17 +71,17 @@ export default function AboutContent() {
 
         {/* Vision & Mission Section */}
         <section id="vision-mission" className="scroll-mt-24 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-8 rounded-2xl bg-card border border-border shadow-editorial space-y-3">
-            <p className="eyebrow-text">Direction</p>
-            <h3 className="text-2xl font-bold font-heading text-[#000842]">Our Vision</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+          <div className="p-8 sm:p-10 rounded-2xl bg-[#000842] text-white border border-white/10 shadow-editorial space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Direction</p>
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white">Our Vision</h3>
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
               To be a premier, highly trusted Sri Lankan conglomerate that bridges local excellence with global markets—empowering industries, international gemstone collectors, real estate investors, and students through world-class quality, operational integrity, and modern innovation.
             </p>
           </div>
-          <div className="p-8 rounded-2xl bg-card border border-border shadow-editorial space-y-3">
-            <p className="eyebrow-text">Purpose</p>
-            <h3 className="text-2xl font-bold font-heading text-[#000842]">Our Mission</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+          <div className="p-8 sm:p-10 rounded-2xl bg-[#000842] text-white border border-white/10 shadow-editorial space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Purpose</p>
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading text-white">Our Mission</h3>
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed">
               Delivering uncompromised excellence across all group sectors by offering ethically sourced certified Ceylon gemstones, value-driven property developments, accessible global education pathways, and seamless retail tech solutions, while fostering sustainable, long-term trade relationships globally.
             </p>
           </div>
@@ -96,7 +93,7 @@ export default function AboutContent() {
             <p className="eyebrow-text">Executive Leadership</p>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#000842] tracking-tight">Board of Directors &amp; Leadership</h2>
             <p className="text-sm text-muted-foreground">
-              Guiding Raytronics <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> towards global expansion and operational perfection.
+              Guiding Raytronics Group towards global expansion and operational perfection.
             </p>
           </div>
 
@@ -172,7 +169,7 @@ export default function AboutContent() {
               <Building2 className="w-7 h-7" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#000842]">
-              Raytronics <span className="font-heading-now tracking-wide font-normal">GROUP</span> Office
+              Raytronics Group Office
             </h2>
             <address className="text-sm text-muted-foreground not-italic leading-relaxed max-w-md">
               86 Old Kottawa Rd,<br />

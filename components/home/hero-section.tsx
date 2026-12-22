@@ -105,10 +105,10 @@ const slides = [
   {
     id: "gem-expo",
     navLabel: "Gem Expo",
-    badge: "CANADA GEM EXPO 2027",
+    badge: "CANADA TRADE EXPO 2027",
     badgeIcon: Award,
-    title: "Canada Gem Expo 2027",
-    subtitle: "International Gem Exhibition • Toronto, Canada 🇨🇦 | March 19–21, 2027",
+    title: "Canada Trade Expo 2027",
+    subtitle: "International Gem & Meta Exhibition • Toronto, Canada 🇨🇦 | March 19–21, 2027",
     description: "Connecting international buyers, Sri Lankan gem exporters, tea merchants, and global trade partners in Toronto.",
     image: "/images/hero/gem-expo-2027.jpg",
     isExpo: true,

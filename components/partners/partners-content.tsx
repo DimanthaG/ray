@@ -168,9 +168,7 @@ export function PartnersContent() {
       <section className="relative z-10 pt-14 pb-16 md:pt-20 md:pb-24 border-b border-border">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center space-y-6">
-            <p className="eyebrow-text">
-              Raytronics <span className="font-heading-now tracking-wider text-sm">GROUP</span> Partnership Program
-            </p>
+            <p className="eyebrow-text">Raytronics Group Partnership Program</p>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-[#000842] tracking-tight leading-[1.08]">
               Sell Your Products to Local &amp; Global Markets
@@ -178,9 +176,7 @@ export function PartnersContent() {
 
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
               Are you a producer, craftsman, artisan, or manufacturer? Partner with{" "}
-              <strong className="text-[#000842]">
-                Raytronics <span className="font-heading-now tracking-wide font-normal">GROUP</span>
-              </strong>{" "}
+              <strong className="text-[#000842]">Raytronics Group</strong>{" "}
               to scale your business. We bridge Sri Lankan excellence with eager consumers at home and
               lucrative international markets across Canada, Australia, Europe, and Asia.
             </p>
@@ -517,7 +513,7 @@ export function PartnersContent() {
                   Our Current Agents &amp; Partners
                 </h3>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Raytronics <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> is actively represented across Sri Lanka by{" "}
+                  Raytronics Group is actively represented across Sri Lanka by{" "}
                   <span className="font-semibold text-foreground">{companyAgents.length} officially appointed regional agents</span>.
                   Explore our verified representatives and their operating districts.
                 </p>
@@ -555,8 +551,6 @@ export function PartnersContent() {
       <section className="py-16 md:py-20 relative z-10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="relative overflow-hidden rounded-2xl bg-[#000842] p-8 sm:p-12 md:p-16 text-white text-center max-w-5xl mx-auto shadow-editorial border border-white/10">
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#A4002F]" />
-
             <div className="relative z-10 max-w-2xl mx-auto space-y-6">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
                 Join Our Growing Supplier Network

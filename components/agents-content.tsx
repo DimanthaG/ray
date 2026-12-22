@@ -7,6 +7,7 @@ import {
   Globe,
   MapPin,
   Phone,
+  MessageCircle,
   Mail,
   ShieldCheck,
   Search,
@@ -49,19 +50,14 @@ export default function AgentsContent() {
           transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
           className="text-center max-w-3xl mx-auto space-y-5 mb-12"
         >
-          <p className="eyebrow-text inline-flex items-center gap-2">
-            <Globe className="h-3.5 w-3.5" />
-            <span>Authorized Regional Network • Sri Lanka</span>
-          </p>
+          <p className="eyebrow-text">Authorized Regional Network • Sri Lanka</p>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-[#000842] tracking-tight">
             Our Authorized Agents
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Connect with Raytronics{" "}
-            <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span>&apos;s
-            officially appointed regional representatives across Sri Lanka. Select your district below
+            Connect with Raytronics Group&apos;s officially appointed regional representatives across Sri Lanka. Select your district below
             to find your nearest verified agent.
           </p>
 
@@ -156,8 +152,8 @@ export default function AgentsContent() {
                   transition={{ duration: 0.3, delay: index * 0.04, ease: [0.23, 1, 0.32, 1] }}
                   className="group relative overflow-hidden rounded-2xl bg-card border border-border hover:border-[#000842]/35 p-6 shadow-editorial transition-[border-color,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
                 >
-                  {/* Signature top accent bar */}
-                  <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#000842] to-[#A4002F]" />
+                  {/* Signature navy top accent bar */}
+                  <div className="absolute inset-x-0 top-0 h-[3px] bg-[#000842]" />
 
                   <div className="space-y-5">
                     {/* Highlighted District + Agent Code Header */}
@@ -205,22 +201,43 @@ export default function AgentsContent() {
                         </div>
                       </a>
 
-                      {/* Phone Number */}
+                      {/* Phone Number / WhatsApp */}
                       <div className="flex items-start gap-3 text-muted-foreground">
-                        <div className="p-2 rounded-xl bg-brand/10 text-brand shrink-0 mt-0.5">
-                          <Phone className="w-4 h-4" />
+                        <div
+                          className={`p-2 rounded-xl shrink-0 mt-0.5 ${
+                            agent.whatsappOnly
+                              ? "bg-emerald-500/10 text-emerald-600"
+                              : "bg-brand/10 text-brand"
+                          }`}
+                        >
+                          {agent.whatsappOnly ? (
+                            <MessageCircle className="w-4 h-4" />
+                          ) : (
+                            <Phone className="w-4 h-4" />
+                          )}
                         </div>
                         <div className="space-y-0.5">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 block">
-                            Phone Number
+                            {agent.whatsappOnly ? "WhatsApp Only" : "Phone Number"}
                           </span>
                           {agent.phone ? (
-                            <a
-                              href={`tel:${agent.phone.replace(/\s+/g, "")}`}
-                              className="text-xs sm:text-sm font-semibold text-foreground hover:text-brand transition-colors block"
-                            >
-                              {agent.phone}
-                            </a>
+                            agent.whatsappOnly ? (
+                              <a
+                                href={`https://wa.me/${agent.phone.replace(/\D/g, "").replace(/^0/, "94")}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-600 transition-colors block"
+                              >
+                                {agent.phone}
+                              </a>
+                            ) : (
+                              <a
+                                href={`tel:${agent.phone.replace(/\s+/g, "")}`}
+                                className="text-xs sm:text-sm font-semibold text-foreground hover:text-brand transition-colors block"
+                              >
+                                {agent.phone}
+                              </a>
+                            )
                           ) : (
                             <a
                               href="tel:+94112813808"
@@ -298,7 +315,7 @@ export default function AgentsContent() {
             </h2>
             <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
               Reach out to our Nugegoda Head Office to verify an agent or apply to become an official
-              Raytronics <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> regional representative in your district.
+              Raytronics Group regional representative in your district.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Button asChild variant="brand-glow">

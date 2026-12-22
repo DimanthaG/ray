@@ -437,7 +437,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
               <div className="flex items-center justify-between px-2 pb-2 border-b border-border">
                 <span className="text-xs font-semibold text-muted-foreground tracking-[0.18em] uppercase">Menu</span>
                 <span className="text-xs font-semibold text-[#000842]">
-                  Raytronics <span className="font-heading-now tracking-wide text-sm">GROUP</span>
+                  Raytronics Group
                 </span>
               </div>
 

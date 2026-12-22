@@ -9,9 +9,7 @@ export function SubsidiariesSection() {
   return (
     <section className="mb-20 md:mb-28" aria-labelledby="group-heading">
       <div className="text-center mb-12 max-w-2xl mx-auto space-y-3">
-        <p className="eyebrow-text">
-          Raytronics <span className="font-heading-now tracking-wider text-sm">GROUP</span> Portfolio
-        </p>
+        <p className="eyebrow-text">Raytronics Group Portfolio</p>
         <h2
           id="group-heading"
           className="text-3xl md:text-4xl font-bold font-heading text-[#000842] tracking-tight"

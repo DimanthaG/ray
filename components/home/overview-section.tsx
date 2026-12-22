@@ -26,8 +26,7 @@ export function OverviewSection() {
         </h2>
 
         <p className="text-muted-foreground text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
-          Established in 1993, Raytronics{" "}
-          <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> has evolved over
+          Established in 1993, Raytronics Group has evolved over
           three decades from an IT pioneer into one of Sri Lanka&apos;s dynamic multi-sector
           conglomerates. Built on an unyielding foundation of integrity, quality, and forward-thinking
           vision, we drive growth across international gem trade, prime real estate, retail e-commerce,

@@ -6,6 +6,7 @@ export interface CompanyAgent {
   address: string
   district: string
   phone?: string
+  whatsappOnly?: boolean
   email?: string
 }
 
@@ -25,7 +26,8 @@ export const companyAgents: CompanyAgent[] = [
     letterDate: "16/12/2026",
     title: "Mr.",
     fullName: "Korotta Gamage Hemanatha Chandraguptha",
-    phone: "077 066 3570",
+    phone: "070 7663980",
+    whatsappOnly: true,
     email: "hemantha.chandraguptha@gmail.com",
     address: "187/1, Berathhuduwa Road, Gonapinuwala, Hikkaduwa",
     district: "Galle",

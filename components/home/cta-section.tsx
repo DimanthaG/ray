@@ -30,8 +30,8 @@ export function CtaSection() {
       className="relative mb-16 md:mb-24 overflow-hidden rounded-2xl border border-border bg-card p-8 sm:p-12 md:p-16 shadow-editorial"
       aria-labelledby="institute-heading"
     >
-      {/* Signature crimson & navy top accent bar */}
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#000842] via-[#A4002F] to-[#000842]" />
+      {/* Signature navy top accent bar */}
+      <div className="absolute inset-x-0 top-0 h-1 bg-[#000842]" />
 
       <div className="flex justify-center mb-6">
         <Image
@@ -56,7 +56,7 @@ export function CtaSection() {
         <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
           Empowering Sri Lankan Students to Pursue International Degrees, Scholarships, and Global
           Career Opportunities Across Premier Destinations. Backed by over 30 years of trust,
-          Raytronics <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span> (via
+          Raytronics Group (via
           Raytronics Institute) offers comprehensive guidance for students aiming to study abroad.
           Partnering with global platforms like ApplyBoard, Skill Development Council Canada, and
           leading universities, we provide end-to-end support—from university admission to visa

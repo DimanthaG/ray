@@ -15,7 +15,7 @@ const mockAgents = [
     specialty: "Director",
     email: "manikrathnasc@gmail.com",
     phone: "+94(72)6645529",
-    imageUrl: "/images/Directors/Shamika.png",
+    imageUrl: "/images/Directors/Shamika-new.png",
     describe:
       "Drives global brand positioning, marketing strategies, and international event execution for Raytronics Group. Specializing in strategic communications and large-scale trade shows, he leads the planning and promotion of international events, including Gem Expo Canada.",
   },

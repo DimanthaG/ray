@@ -4,7 +4,7 @@ export const siteConfig = {
     "Raytronics Group is a premier Sri Lankan conglomerate established in 1993, operating across certified Ceylon gemstones, luxury real estate, global higher education pathways, retail tech e-commerce, and international trade exhibitions.",
   url: "https://raytronics.vercel.app",
   ogImage: "/og-image.jpg",
-  logoPath: "/logos/06.svg",
+  logoPath: "/logos/RG Logo PNG.png",
   links: {
     instagram: "https://www.instagram.com/raytronics_lanka?igsh=ejdkNmdwdmt3cTVm",
     facebook: "https://www.facebook.com/share/1HU1zpDerz/?mibextid=wwXIfr",
