@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { siteConfig, siteKeywords } from "./metadata";
@@ -19,12 +19,6 @@ const fontHeading = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-heading",
-});
-
-const fontHeadingNow = Anton({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-heading-now",
 });
 
 export const metadata: Metadata = {
@@ -67,10 +61,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
   },
-  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({
@@ -82,7 +73,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(fontSans.variable, fontHeading.variable, fontHeadingNow.variable)}
+      className={cn(fontSans.variable, fontHeading.variable)}
     >
       <head />
       <body className="min-h-screen bg-background font-sans antialiased relative overflow-x-hidden selection:bg-brand/20 selection:text-brand">

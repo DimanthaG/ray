@@ -123,6 +123,7 @@ const updates: MediaUpdateItem[] = [
       "Worldwide insured delivery from our Sri Lanka & Toronto offices",
     ],
     contactLine: "+94 71 472 7527 (SL) • +1 (437) 991-4935 (Canada)",
+    address: "No. 86, Old Kottawa Road, Mirihana, Nugegoda • 3212-2031 Kennedy Rd, Toronto",
   },
   {
     id: "live-classroom-studio",
@@ -142,6 +143,7 @@ const updates: MediaUpdateItem[] = [
       "Ideal for online tuition, corporate workshops & live webinars",
     ],
     contactLine: "071 472 7527",
+    address: "No. 86, Old Kottawa Road, Mirihana, Nugegoda",
   },
   {
     id: "global-visa-consulting",
@@ -161,6 +163,7 @@ const updates: MediaUpdateItem[] = [
       "Direct consultations at our Mirihana, Nugegoda Head Office",
     ],
     contactLine: "071 472 7527",
+    address: "No. 86, Old Kottawa Road, Mirihana, Nugegoda",
   },
 ]
 

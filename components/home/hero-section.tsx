@@ -113,7 +113,7 @@ const slides = [
     image: "/images/hero/gem-expo-2027.jpg",
     isExpo: true,
     whatsappNumber: "94714727527", 
-    whatsappMsg: "Hi Raytronics, I am interested in the Canada Gem Expo 2027 in Toronto.",
+    whatsappMsg: "Hi Raytronics, I am interested in the Canada Trade Expo 2027 in Toronto.",
     whatsappText: "Inquire on WhatsApp",
     secondaryBtnText: "Register Online",
     secondaryBtnLink: "/register-trade-expo",
