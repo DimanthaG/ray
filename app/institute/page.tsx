@@ -116,8 +116,7 @@ export default function InstitutePage() {
           </h2>
 
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-            Raytronics Institute is the educational arm of Raytronics{" "}
-            <span className="font-heading-now tracking-wide text-[#000842]">GROUP</span>, dedicated to opening international avenues for Sri Lankan students. Backed by three decades of corporate trust, we offer end-to-end guidance for higher education—from university selection and scholarship applications to complete visa processing and post-study work pathways.
+            Raytronics Institute is the educational arm of Raytronics Group, dedicated to opening international avenues for Sri Lankan students. Backed by three decades of corporate trust, we offer end-to-end guidance for higher education—from university selection and scholarship applications to complete visa processing and post-study work pathways.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border pt-6 border-t border-border text-center">

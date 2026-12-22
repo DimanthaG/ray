@@ -48,8 +48,8 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-border bg-card mt-8 md:mt-10">
-      {/* Subtle signature brand top hairline */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#000842] via-[#A4002F] to-[#000842]" />
+      {/* Signature navy top hairline */}
+      <div className="h-[2px] w-full bg-[#000842]" />
 
       <div className="container mx-auto px-4 md:px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 text-center md:text-left">
@@ -183,8 +183,7 @@ export function Footer() {
           <div className="flex items-center gap-2 justify-center">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <p>
-              © {year} {siteConfig.name}{" "}
-              <span className="font-heading-now tracking-wide text-[#000842] text-sm">GROUP</span>. All rights reserved.
+              © {year} {siteConfig.name} Group. All rights reserved.
             </p>
           </div>
           <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground/80">
