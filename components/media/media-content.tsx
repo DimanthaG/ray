@@ -13,7 +13,7 @@ import {
   Phone,
   MapPin,
 } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence } from "framer-motion"
 
 export interface MediaUpdateItem {
   id: string
@@ -236,7 +236,7 @@ export function MediaContent({ updates }: MediaContentProps) {
       {/* Split-View Editorial Lightbox Modal */}
       <AnimatePresence>
         {activeItem && selectedIndex !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -288,7 +288,7 @@ export function MediaContent({ updates }: MediaContentProps) {
             )}
 
             {/* Modal Container */}
-            <motion.div
+            <m.div
               key={activeItem.id}
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -378,8 +378,8 @@ export function MediaContent({ updates }: MediaContentProps) {
                   <span>Inquire on WhatsApp</span>
                 </a>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

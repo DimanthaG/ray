@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Image from "next/image"
 import { Mail, Phone, MapPin, Building2, ExternalLink } from "lucide-react"
 import mockAgents from "@/sampledata/mockAgents"
@@ -15,11 +14,8 @@ export default function AboutContent() {
     <div className="relative min-h-screen bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10 space-y-20">
         {/* Header & Vision Mission */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-          className="text-center space-y-4 max-w-3xl mx-auto"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-3.5 duration-500 text-center space-y-4 max-w-3xl mx-auto"
         >
           <p className="eyebrow-text">Raytronics Group Heritage</p>
 
@@ -30,7 +26,7 @@ export default function AboutContent() {
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             A multi-faceted business group combining 30+ years of heritage across digital marketing, precious gemstones, prime real estate, e-commerce, and professional tech education.
           </p>
-        </motion.div>
+        </div>
 
         {/* Group History & Legacy Section */}
         <section id="history" className="scroll-mt-24 max-w-5xl mx-auto rounded-2xl bg-card border border-border p-8 sm:p-12 md:p-14 shadow-editorial space-y-6 text-center">
@@ -100,12 +96,10 @@ export default function AboutContent() {
           {/* Team Grid with Circular Portrait Layout (3x2 Grid) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {mockAgents.map((agent: any, index: number) => (
-              <motion.article
+              <article
                 key={agent.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
-                className="group overflow-hidden rounded-2xl bg-card border border-border hover:border-[#000842]/35 p-6 shadow-editorial transition-[border-color,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center"
+                style={{ animationDelay: `${index * 50}ms` }}
+                className="motion-safe:animate-in motion-safe:slide-in-from-bottom-3.5 fill-mode-backwards group overflow-hidden rounded-2xl bg-card border border-border hover:border-[#000842]/35 p-6 shadow-editorial transition-[border-color,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between items-center text-center"
               >
                 <div className="w-full flex flex-col items-center">
                   {/* Circular Avatar Container with #000842 Border Ring */}
@@ -157,7 +151,7 @@ export default function AboutContent() {
                     <span>{agent.phone}</span>
                   </a>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
