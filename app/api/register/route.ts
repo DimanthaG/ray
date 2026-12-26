@@ -1,16 +1,20 @@
+import { randomInt } from "crypto"
 import { NextResponse } from "next/server"
 import { supabase } from "@/lib/supabase"
 
 // Function to generate a unique entry code
 function generateEntryCode(): string {
-  const timestamp = Date.now().toString().slice(-6)
-  const random = Math.random().toString(36).substr(2, 4).toUpperCase()
-  return `GEM${timestamp}${random}`
+  const pick = (chars: string, length: number) =>
+    Array.from({ length }, () => chars[randomInt(chars.length)]).join("")
+  return `GEM${pick("0123456789", 6)}${pick("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", 4)}`
 }
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json()
+    const body = await req.json().catch(() => null)
+    if (!body || typeof body !== "object") {
+      return new NextResponse("Invalid request body", { status: 400 })
+    }
     
     const {
       firstName,
@@ -33,10 +37,10 @@ export async function POST(req: Request) {
     }
 
     // Generate unique entry code
-    const entryCode = generateEntryCode()
+    let entryCode = generateEntryCode()
 
     // Store in Supabase
-    const { data, error } = await supabase
+    const insertRegistration = () => supabase
       .from('exhibition_registrations')
       .insert([
         {
@@ -55,15 +59,19 @@ export async function POST(req: Request) {
           status: 'registered'
         }
       ])
-      .select()
-      .single()
+
+    let { error } = await insertRegistration()
+
+    // 23505 = unique violation: the entry code is already taken, so retry once with a new one
+    if (error?.code === "23505") {
+      entryCode = generateEntryCode()
+      ;({ error } = await insertRegistration())
+    }
 
     if (error) {
-      console.error('Supabase error:', error)
-      console.error('Error code:', error.code)
-      console.error('Error message:', error.message)
-      console.error('Error details:', error.details)
-      return new NextResponse(`Database error: ${error.message}`, { status: 500 })
+      // error.details is left out because it can contain the submitted row
+      console.error("[REGISTER_POST]", error.code, error.message, error.hint)
+      return new NextResponse("Failed to submit registration", { status: 500 })
     }
 
     return NextResponse.json({
@@ -73,10 +81,7 @@ export async function POST(req: Request) {
     })
   } catch (error) {
     console.error("[REGISTER_POST]", error)
-    return new NextResponse(
-      error instanceof Error ? error.message : "Failed to submit registration",
-      { status: 500 }
-    )
+    return new NextResponse("Failed to submit registration", { status: 500 })
   }
 }
 

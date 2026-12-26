@@ -3,7 +3,10 @@ import { supabase } from "@/lib/supabase"
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json()
+    const body = await req.json().catch(() => null)
+    if (!body || typeof body !== "object") {
+      return new NextResponse("Invalid request body", { status: 400 })
+    }
     const { name, email, phone, company, subject, message } = body
 
     // Validate required fields
@@ -12,7 +15,7 @@ export async function POST(req: Request) {
     }
 
     // Store in Supabase
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('contact_submissions')
       .insert([
         {
@@ -26,20 +29,16 @@ export async function POST(req: Request) {
           created_at: new Date().toISOString()
         }
       ])
-      .select()
-      .single()
 
     if (error) {
-      console.error('Error storing contact submission:', error)
-      throw error
+      // error.details is left out because it can contain the submitted message
+      console.error("[CONTACT_POST]", error.code, error.message, error.hint)
+      return new NextResponse("Failed to submit contact form", { status: 500 })
     }
 
-    return NextResponse.json(data)
+    return NextResponse.json({ success: true })
   } catch (error) {
     console.error("[CONTACT_POST]", error)
-    return new NextResponse(
-      error instanceof Error ? error.message : "Failed to submit contact form",
-      { status: 500 }
-    )
+    return new NextResponse("Failed to submit contact form", { status: 500 })
   }
 } 
