@@ -30,11 +30,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
 ## Step 4: Check Console Logs
 
-I've added debugging to the API route. You should see:
-- "Received registration data:" - Shows what data is being sent
-- "Field values:" - Shows each field value
-- "Inserting data to Supabase:" - Shows data being inserted
-- "Supabase error details:" - Shows any database errors
+The browser only receives a generic error message. The server log has the cause, on one line starting with `[REGISTER_POST]` or `[TRADE_EXPO_REGISTER_POST]`, followed by the database error code and message.
 
 ## Common Issues & Solutions:
 
@@ -60,10 +56,16 @@ I've added debugging to the API route. You should see:
 **Solution:** Check your Supabase URL and anon key in `.env.local`
 
 ### 4. RLS (Row Level Security) Issues
-**Error:** "insufficient privileges" or "policy violation"
-**Solution:** The SQL schema includes RLS policies, but if there are issues, you can temporarily disable RLS:
+**Error:** code `42501`, "new row violates row-level security policy"
+
+**Cause:** the public (`anon`) role may insert registrations but may not read them. Chaining `.select()` after `.insert()` asks Postgres to return the new row, which needs read access, so the whole insert is rejected.
+
+**Solution:** insert without `.select()`, as the API routes do. If the error persists, check that the `FOR INSERT TO anon` policy from `database-schema-separate.sql` exists on the table.
+
+**Do not disable RLS, and do not add a `SELECT` policy for `anon`.** The anon key is shipped to every browser, so either change lets anyone read every registrant's personal data. If you disabled RLS earlier, turn it back on:
 ```sql
-ALTER TABLE exhibition_registrations DISABLE ROW LEVEL SECURITY;
+ALTER TABLE exhibition_registrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE trade_expo_registrations ENABLE ROW LEVEL SECURITY;
 ```
 
 ## Quick Test:
