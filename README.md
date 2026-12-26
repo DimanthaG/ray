@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Raytronics
 
-## Getting Started
+Raytronics Group company website and admin dashboard. Next.js 16 (App Router), React 19, Tailwind CSS 3, Supabase, NextAuth 4 and Cloudinary.
 
-First, run the development server:
+## Requirements
+
+- Node.js 22 or newer
+- npm
+
+## Setup
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs at http://localhost:3000. Put environment variables in `.env.local`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (inlined at build time) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (inlined at build time) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side admin queries. Falls back to the anon key if unset |
+| `NEXTAUTH_SECRET` | Signs the session token. Required in production |
+| `NEXTAUTH_URL` | Public URL of the site, read by NextAuth |
+| `ADMIN_EMAIL` | Admin login at `/login` |
+| `ADMIN_PASSWORD` | Admin login at `/login` |
+| `GOOGLE_CLIENT_ID` | Google provider options in `lib/auth.ts` |
+| `GOOGLE_CLIENT_SECRET` | Google provider options in `lib/auth.ts` |
+| `CLOUDINARY_CLOUD_NAME` | Image uploads |
+| `CLOUDINARY_API_KEY` | Image uploads |
+| `CLOUDINARY_API_SECRET` | Image uploads |
 
-## Learn More
+`/admin/*` is protected by `proxy.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build (includes type checking) |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Type check only (run after a build or `npx next typegen`) |
