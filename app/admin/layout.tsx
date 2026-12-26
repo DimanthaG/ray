@@ -1,27 +1,18 @@
-"use client"
-
-import { useSession } from "next-auth/react"
+import { getServerSession } from "next-auth"
 import { redirect } from "next/navigation"
-import { Loader2 } from "lucide-react"
+import { authOptions } from "@/app/api/auth/auth-options"
+import { SessionProvider } from "@/components/providers/session-provider"
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const { status } = useSession()
+  const session = await getServerSession(authOptions)
 
-  if (status === "loading") {
-    return (
-      <div className="flex h-screen w-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    )
-  }
-
-  if (status === "unauthenticated") {
+  if (!session) {
     redirect("/login")
   }
 
-  return <>{children}</>
-} 
+  return <SessionProvider session={session}>{children}</SessionProvider>
+}
