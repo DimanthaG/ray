@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server"
+import { revalidatePath } from "next/cache"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../auth/auth-options"
-import { supabase } from "@/lib/supabase"
+import { createAdminClient, supabase } from "@/lib/supabase"
+
+// The admin list must always be fresh: no route caching and no cached Supabase fetches.
+export const dynamic = "force-dynamic"
+export const fetchCache = "force-no-store"
 
 export async function GET() {
   try {
@@ -42,14 +47,7 @@ export async function POST(req: Request) {
       typeof description === "string" ? description : ""
     const categoryStr = typeof category === "string" ? category : ""
 
-    console.log("Creating portfolio item:", {
-      title,
-      description: descriptionStr,
-      image_url: finalImageUrl,
-      category: categoryStr,
-    })
-
-    const { data: item, error } = await supabase
+    const { data: item, error } = await createAdminClient()
       .from("portfolio")
       .insert({
         title: title.trim(),
@@ -65,6 +63,7 @@ export async function POST(req: Request) {
       throw error
     }
 
+    revalidatePath("/portfolio")
     return NextResponse.json(item)
   } catch (error) {
     console.error("[PORTFOLIO_POST]", error)
@@ -89,7 +88,7 @@ export async function DELETE(req: Request) {
       return new NextResponse("Missing portfolio item ID", { status: 400 })
     }
 
-    const { error } = await supabase
+    const { error } = await createAdminClient()
       .from('portfolio')
       .delete()
       .eq('id', parseInt(id))
@@ -99,6 +98,7 @@ export async function DELETE(req: Request) {
       throw error
     }
 
+    revalidatePath("/portfolio")
     return NextResponse.json({ message: "Portfolio item deleted successfully" })
   } catch (error) {
     console.error("[PORTFOLIO_DELETE]", error)
