@@ -4,13 +4,15 @@
 
 Since the table exists, the most likely issue is Row Level Security (RLS) blocking inserts.
 
-## Quick Fix - Disable RLS Temporarily
+## Fix
 
-Run this in your Supabase SQL Editor:
+Do not disable RLS: the anon key is public, so that would let anyone read every registrant's personal data. Insert without `.select()`, and make sure the insert policy below exists. See "RLS (Row Level Security) Issues" in `DEBUG_REGISTRATION.md` for the cause.
+
+If RLS was disabled earlier, turn it back on:
 
 ```sql
--- Temporarily disable RLS to test if that's the issue
-ALTER TABLE exhibition_registrations DISABLE ROW LEVEL SECURITY;
+ALTER TABLE exhibition_registrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE trade_expo_registrations ENABLE ROW LEVEL SECURITY;
 ```
 
 ## Test the Registration Form
@@ -26,12 +28,12 @@ ALTER TABLE exhibition_registrations DISABLE ROW LEVEL SECURITY;
 
 3. Submit and see if it works
 
-## If It Works
+## Required Policies
 
-The issue was RLS. You can re-enable it with proper policies:
+RLS should be on, with these policies:
 
 ```sql
--- Re-enable RLS
+-- Enable RLS
 ALTER TABLE exhibition_registrations ENABLE ROW LEVEL SECURITY;
 
 -- Create a policy that allows anyone to insert
