@@ -158,10 +158,11 @@ export default function InstitutePage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <Image
-                      src={`https://flagcdn.com/w160/${item.code}.png`}
+                      src={`/logos/flags/${item.code}.svg`}
                       alt={`${item.country} flag`}
                       width={48}
                       height={32}
+                      unoptimized
                       className="rounded-md object-cover shadow-sm border border-border/60"
                     />
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A4002F]">
