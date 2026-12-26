@@ -27,8 +27,6 @@ The site runs at http://localhost:3000. Put environment variables in `.env.local
 | `NEXTAUTH_URL` | Public URL of the site, read by NextAuth |
 | `ADMIN_EMAIL` | Admin login at `/login` |
 | `ADMIN_PASSWORD` | Admin login at `/login` |
-| `GOOGLE_CLIENT_ID` | Google provider options in `lib/auth.ts` |
-| `GOOGLE_CLIENT_SECRET` | Google provider options in `lib/auth.ts` |
 | `CLOUDINARY_CLOUD_NAME` | Image uploads |
 | `CLOUDINARY_API_KEY` | Image uploads |
 | `CLOUDINARY_API_SECRET` | Image uploads |
