@@ -153,3 +153,19 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Reduced motion: no scrolling, show each item once in a wrapped grid */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-right: 0;
+    will-change: auto;
+  }
+
+  .animate-marquee > [aria-hidden="true"] {
+    display: none;
+  }
+}

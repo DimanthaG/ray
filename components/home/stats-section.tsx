@@ -1,26 +1,24 @@
-"use client"
-
 import { Smartphone } from "lucide-react"
 
 const paymentGateways = [
   {
     name: "Visa",
     tag: "Credit / Debit",
-    logo: "https://api.iconify.design/logos/visa.svg",
+    logo: "/logos/payments/visa.svg",
     bg: "bg-white border border-border",
     badge: "Instant Gateway",
   },
   {
     name: "Mastercard",
     tag: "Credit / Debit",
-    logo: "https://api.iconify.design/logos/mastercard.svg",
+    logo: "/logos/payments/mastercard.svg",
     bg: "bg-white border border-border",
     badge: "Global Cards",
   },
   {
     name: "Stripe",
     tag: "256-Bit Encrypted",
-    logo: "https://api.iconify.design/logos/stripe.svg",
+    logo: "/logos/payments/stripe.svg",
     bg: "bg-white border border-border",
     badge: "Secure Processing",
   },
@@ -51,14 +49,14 @@ const paymentGateways = [
   {
     name: "Google Pay",
     tag: "Digital Wallet",
-    logo: "https://api.iconify.design/logos/google-pay.svg",
+    logo: "/logos/payments/google-pay.svg",
     bg: "bg-white border border-border",
     badge: "One-Tap Checkout",
   },
   {
     name: "Crypto",
     tag: "BTC / ETH / USDT",
-    logo: "https://api.iconify.design/logos/bitcoin.svg",
+    logo: "/logos/payments/bitcoin.svg",
     bg: "bg-white border border-border",
     badge: "Blockchain Secured",
   },
@@ -94,12 +92,9 @@ function GatewayMark({ item }: { item: (typeof paymentGateways)[number] }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={item.logo}
-          alt={`${item.name} logo`}
+          alt=""
           className="w-6 h-6 object-contain"
           loading="lazy"
-          onError={(e) => {
-            e.currentTarget.style.display = "none"
-          }}
         />
       ) : item.icon ? (
         <item.icon className="w-6 h-6" />
@@ -125,11 +120,13 @@ export function StatsSection() {
       </div>
 
       <div className="relative overflow-hidden w-full max-w-6xl mx-auto py-6 px-4 rounded-2xl border border-border bg-card shadow-editorial">
-        <div className="relative flex overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-          <div className="animate-marquee gap-4 sm:gap-5 whitespace-nowrap shrink-0 py-1.5">
+        <div className="relative flex overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:[mask-image:none]">
+          <div className="animate-marquee gap-4 sm:gap-5 pr-4 sm:pr-5 whitespace-nowrap shrink-0 py-1.5">
             {[...paymentGateways, ...paymentGateways, ...paymentGateways, ...paymentGateways].map((item, idx) => (
               <div
                 key={`${item.name}-${idx}`}
+                // Copies after the first only exist to keep the loop seamless
+                aria-hidden={idx >= paymentGateways.length || undefined}
                 className="inline-flex items-center gap-3.5 px-5 py-3.5 rounded-xl bg-background border border-border hover:border-[#000842]/30 transition-colors duration-150 min-w-[205px] sm:min-w-[220px]"
               >
                 <GatewayMark item={item} />
