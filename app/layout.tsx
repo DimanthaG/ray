@@ -7,7 +7,6 @@ import "./globals.css";
 import { MinimalistNavbar } from "@/components/ui/minimalist-navbar";
 import { Footer } from "@/components/ui/footer";
 import { cn } from "@/lib/utils";
-import { SessionProvider } from "@/components/providers/session-provider";
 
 const fontSans = DM_Sans({
   subsets: ["latin"],
@@ -77,24 +76,22 @@ export default function RootLayout({
     >
       <head />
       <body className="min-h-screen bg-background font-sans antialiased relative overflow-x-hidden selection:bg-brand/20 selection:text-brand">
-        <SessionProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            forcedTheme="light"
-            enableSystem={false}
-            disableTransitionOnChange
-          >
-            <div className="relative min-h-screen flex flex-col">
-              <MinimalistNavbar />
-              <main className="flex-1 pt-[4.5rem] md:pt-20">
-                {children}
-              </main>
-              <Footer />
-            </div>
-            <Toaster />
-          </ThemeProvider>
-        </SessionProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          forcedTheme="light"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          <div className="relative min-h-screen flex flex-col">
+            <MinimalistNavbar />
+            <main className="flex-1 pt-[4.5rem] md:pt-20">
+              {children}
+            </main>
+            <Footer />
+          </div>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
