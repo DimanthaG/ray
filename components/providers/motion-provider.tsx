@@ -1,10 +1,10 @@
 "use client"
 
-import { LazyMotion } from "framer-motion"
+import { LazyMotion, domAnimation } from "framer-motion"
 
-const loadFeatures = () => import("./motion-features").then((mod) => mod.default)
-
+// Features are bundled, not loaded on demand: if a separate chunk failed to load, the
+// navigation menus would open but stay invisible.
 // Not `strict`: some pages still render `motion.*` components.
 export function MotionProvider({ children }: { children: React.ReactNode }) {
-  return <LazyMotion features={loadFeatures}>{children}</LazyMotion>
+  return <LazyMotion features={domAnimation}>{children}</LazyMotion>
 }
