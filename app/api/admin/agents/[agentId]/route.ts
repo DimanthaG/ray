@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { revalidatePath } from "next/cache"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../../auth/auth-options"
 import { createAdminClient } from "@/lib/supabase"
@@ -61,6 +62,9 @@ export async function PUT(
       .single()
 
     if (error) throw error
+
+    // Deactivated or unverified agents must stop showing as verified right away
+    revalidatePath(`/agent/${agent.qr_code}`)
 
     return NextResponse.json(agent)
   } catch (error) {

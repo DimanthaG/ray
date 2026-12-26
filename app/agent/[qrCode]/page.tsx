@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { notFound } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import type { Metadata } from "next"
@@ -10,15 +11,37 @@ type Props = {
   params: Promise<{ qrCode: string }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { qrCode } = await params
-  const { data: agent } = await supabase
+// ISR: the admin API calls revalidatePath() on every agent change, so the
+// 60s window only applies to edits made directly in the database.
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  return []
+}
+
+// Shared by generateMetadata and the page. A database error must throw so it is
+// never cached as "agent not found"; null means there is no such verified agent.
+const getAgent = cache(async (qrCode: string) => {
+  const { data, error } = await supabase
     .from("agents")
-    .select("*")
+    .select(
+      "name, title, bio, profile_image_url, location, email, phone, whatsapp_number, website, linkedin_url"
+    )
     .eq("qr_code", qrCode)
     .eq("is_active", true)
     .eq("is_verified", true)
-    .single()
+    .maybeSingle()
+
+  if (error) {
+    throw new Error(`Failed to load agent: ${error.message}`)
+  }
+
+  return data
+})
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { qrCode } = await params
+  const agent = await getAgent(qrCode)
 
   if (!agent) {
     return {
@@ -40,15 +63,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AgentPage({ params }: Props) {
   const { qrCode } = await params
 
-  const { data: agent, error } = await supabase
-    .from("agents")
-    .select("*")
-    .eq("qr_code", qrCode)
-    .eq("is_active", true)
-    .eq("is_verified", true)
-    .single()
+  const agent = await getAgent(qrCode)
 
-  if (error || !agent) {
+  if (!agent) {
     notFound()
   }
 
