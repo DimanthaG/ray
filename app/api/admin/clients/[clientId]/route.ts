@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../../auth/auth-options"
-import { supabase } from "@/lib/supabase"
+import { createAdminClient } from "@/lib/supabase"
 
 export const dynamic = "force-dynamic"
 
@@ -16,6 +16,7 @@ export async function GET(
     }
 
     const { clientId } = await params
+    const supabase = createAdminClient()
     const { data: client, error } = await supabase
       .from('clients')
       .select('*')
@@ -48,6 +49,7 @@ export async function PUT(
     const body = await req.json()
     const { name, description, logo, website } = body
 
+    const supabase = createAdminClient()
     const { data: client, error } = await supabase
       .from('clients')
       .update({
@@ -69,10 +71,7 @@ export async function PUT(
     return NextResponse.json(client)
   } catch (error) {
     console.error("[CLIENT_PUT]", error)
-    return new NextResponse(
-      error instanceof Error ? error.message : "Failed to update client",
-      { status: 500 }
-    )
+    return new NextResponse("Failed to update client", { status: 500 })
   }
 }
 
@@ -87,6 +86,7 @@ export async function DELETE(
     }
 
     const { clientId } = await params
+    const supabase = createAdminClient()
     const { error } = await supabase
       .from('clients')
       .delete()
@@ -100,9 +100,6 @@ export async function DELETE(
     return new NextResponse(null, { status: 204 })
   } catch (error) {
     console.error("[CLIENT_DELETE]", error)
-    return new NextResponse(
-      error instanceof Error ? error.message : "Failed to delete client",
-      { status: 500 }
-    )
+    return new NextResponse("Failed to delete client", { status: 500 })
   }
 } 

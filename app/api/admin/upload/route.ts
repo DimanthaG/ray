@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../auth/auth-options"
-import { v2 as cloudinary } from "cloudinary"
+import { v2 as cloudinary, type UploadApiOptions, type UploadApiResponse } from "cloudinary"
 
 // Configure Cloudinary
 cloudinary.config({
@@ -11,67 +11,73 @@ cloudinary.config({
   secure: true,
 })
 
+// The admin portfolio page only offers images (accept="image/*")
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "image/heic", "image/heif"]
+const MAX_FILE_SIZE = 10 * 1024 * 1024
+const MAX_FILES = 50
+
+function uploadBuffer(buffer: Buffer, options: UploadApiOptions) {
+  return new Promise<UploadApiResponse>((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream(options, (error, result) => {
+        if (error || !result) return reject(error || new Error("Upload failed"))
+        resolve(result)
+      })
+      .end(buffer)
+  })
+}
+
 export async function POST(req: Request) {
   try {
-    // Log Cloudinary configuration (without sensitive data)
-    console.log('Cloudinary configuration:', {
-      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-      configured: !!process.env.CLOUDINARY_API_KEY && !!process.env.CLOUDINARY_API_SECRET,
-    })
-
     const session = await getServerSession(authOptions)
     if (!session) {
-      console.error('Unauthorized: No session found')
       return new NextResponse("Unauthorized", { status: 401 })
     }
 
-    const data = await req.formData()
-    const files = data.getAll('files') as File[]
-    console.log(`Received ${files.length} files`)
+    const data = await req.formData().catch(() => null)
+    const files = (data?.getAll('files') ?? []) as File[]
 
     if (!files.length) {
-      console.error('No files provided in request')
       return new NextResponse("No files provided", { status: 400 })
     }
 
-    const uploadPromises = files.map(async (file) => {
-      try {
-        console.log(`Processing file: ${file.name}, size: ${file.size}, type: ${file.type}`)
-        
-        // Convert file to base64
-        const bytes = await file.arrayBuffer()
-        const buffer = Buffer.from(bytes)
-        const fileStr = `data:${file.type};base64,${buffer.toString('base64')}`
-        console.log('File converted to base64')
-
-        // Upload to Cloudinary
-        console.log('Uploading to Cloudinary...')
-        const result = await cloudinary.uploader.upload(fileStr, {
-          folder: 'portfolio',
-          resource_type: 'auto',
-        })
-        console.log('Cloudinary upload successful:', result.secure_url)
-
-        return {
-          title: file.name.split(".")[0],
-          description: "",
-          image_url: result.secure_url,
-          category: "",
-        }
-      } catch (error) {
-        console.error(`Error processing file ${file.name}:`, error)
-        throw error
-      }
-    })
-
-    try {
-      const uploadedFiles = await Promise.all(uploadPromises)
-      console.log(`Successfully uploaded ${uploadedFiles.length} files`)
-      return NextResponse.json(uploadedFiles)
-    } catch (error) {
-      console.error('Error in Promise.all:', error)
-      throw error
+    if (files.length > MAX_FILES) {
+      return new NextResponse(`Too many files (max ${MAX_FILES})`, { status: 400 })
     }
+
+    // Validate every file before uploading any of them
+    for (const file of files) {
+      if (typeof file === "string" || !ALLOWED_TYPES.includes(file.type)) {
+        return new NextResponse("Unsupported file type", { status: 415 })
+      }
+      if (file.size > MAX_FILE_SIZE) {
+        return new NextResponse(`${file.name} is larger than 10MB`, { status: 413 })
+      }
+    }
+
+    const uploadedFiles = await Promise.all(
+      files.map(async (file) => {
+        try {
+          const buffer = Buffer.from(await file.arrayBuffer())
+          const result = await uploadBuffer(buffer, {
+            folder: 'portfolio',
+            resource_type: 'image',
+          })
+
+          return {
+            title: file.name.split(".")[0],
+            description: "",
+            image_url: result.secure_url,
+            category: "",
+          }
+        } catch (error) {
+          console.error(`Error processing file ${file.name}:`, error)
+          throw error
+        }
+      })
+    )
+
+    return NextResponse.json(uploadedFiles)
   } catch (error) {
     console.error('[UPLOAD_ERROR]', error)
     return new NextResponse(
@@ -79,4 +85,4 @@ export async function POST(req: Request) {
       { status: 500 }
     )
   }
-} 
+}

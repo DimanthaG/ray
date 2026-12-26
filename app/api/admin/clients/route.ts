@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../auth/auth-options"
-import { supabase, type Client } from "@/lib/supabase"
+import { createAdminClient } from "@/lib/supabase"
+
+export const dynamic = "force-dynamic"
 
 export async function GET() {
   try {
@@ -10,6 +12,7 @@ export async function GET() {
       return new NextResponse("Unauthorized", { status: 401 })
     }
 
+    const supabase = createAdminClient()
     const { data: clients, error } = await supabase
       .from('clients')
       .select('*')
@@ -38,6 +41,7 @@ export async function POST(req: Request) {
       return new NextResponse("Missing required fields", { status: 400 })
     }
 
+    const supabase = createAdminClient()
     const { data: client, error } = await supabase
       .from('clients')
       .insert({
@@ -72,6 +76,7 @@ export async function DELETE(req: Request) {
       return new NextResponse("Missing client ID", { status: 400 })
     }
 
+    const supabase = createAdminClient()
     const { error } = await supabase
       .from('clients')
       .delete()

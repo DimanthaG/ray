@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../../auth/auth-options"
-import { supabase } from "@/lib/supabase"
+import { createAdminClient } from "@/lib/supabase"
 
 export const dynamic = "force-dynamic"
+
+// Statuses the admin contact page uses
+const ALLOWED_STATUSES = ["unread", "read"]
 
 export async function PUT(
   req: Request,
@@ -16,9 +19,13 @@ export async function PUT(
     }
 
     const { id } = await params
-    const body = await req.json()
-    const { status } = body
+    const body = await req.json().catch(() => null)
+    const status = body?.status
+    if (!ALLOWED_STATUSES.includes(status)) {
+      return new NextResponse("Invalid status", { status: 400 })
+    }
 
+    const supabase = createAdminClient()
     const { data: submission, error } = await supabase
       .from('contact_submissions')
       .update({ status })
@@ -34,9 +41,6 @@ export async function PUT(
     return NextResponse.json(submission)
   } catch (error) {
     console.error("[CONTACT_SUBMISSION_PUT]", error)
-    return new NextResponse(
-      error instanceof Error ? error.message : "Failed to update contact submission",
-      { status: 500 }
-    )
+    return new NextResponse("Failed to update contact submission", { status: 500 })
   }
 } 

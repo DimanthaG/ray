@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
-import { authOptions } from "@/lib/auth"
-import { supabase } from "@/lib/supabase"
+import { authOptions } from "../../auth/auth-options"
+import { createAdminClient } from "@/lib/supabase"
+
+export const dynamic = "force-dynamic"
 
 export async function GET() {
   try {
@@ -11,6 +13,7 @@ export async function GET() {
       return new NextResponse("Unauthorized", { status: 401 })
     }
 
+    const supabase = createAdminClient()
     const { data: submissions, error } = await supabase
       .from("contact_submissions")
       .select("*")
@@ -27,34 +30,3 @@ export async function GET() {
     return new NextResponse("Internal Server Error", { status: 500 })
   }
 }
-
-export async function POST(request: Request) {
-  try {
-    const body = await request.json()
-    const { name, email, phone, company, subject, message } = body
-
-    const { data, error } = await supabase
-      .from("contact_submissions")
-      .insert([
-        {
-          name,
-          email,
-          phone,
-          company,
-          subject,
-          message,
-        },
-      ])
-      .select()
-
-    if (error) {
-      console.error("Error creating contact submission:", error)
-      return new NextResponse("Internal Server Error", { status: 500 })
-    }
-
-    return NextResponse.json(data[0])
-  } catch (error) {
-    console.error("Error in contact submission route:", error)
-    return new NextResponse("Internal Server Error", { status: 500 })
-  }
-} 
