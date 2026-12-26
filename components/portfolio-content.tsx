@@ -4,61 +4,15 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
-import { useToast } from "@/components/ui/use-toast"
 import { Button } from "@/components/ui/button"
 import { X, ImageOff, Sparkles, Maximize2, ExternalLink } from "lucide-react"
 import type { Portfolio } from "@/lib/supabase"
 
-function PortfolioSkeleton() {
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div
-          key={i}
-          className="rounded-3xl bg-card/60 border border-border/50 overflow-hidden animate-pulse shadow-sm"
-        >
-          <div className="h-[240px] sm:h-[280px] bg-muted/60" />
-          <div className="p-6 space-y-3">
-            <div className="h-5 bg-muted/60 rounded-xl w-3/4" />
-            <div className="h-4 bg-muted/40 rounded-lg w-1/2" />
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-export default function PortfolioContent() {
-  const [items, setItems] = useState<Portfolio[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+export default function PortfolioContent({ items }: { items: Portfolio[] }) {
   const [selectedItem, setSelectedItem] = useState<Portfolio | null>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const { toast } = useToast()
 
   const closeModal = useCallback(() => setSelectedItem(null), [])
-
-  useEffect(() => {
-    const fetchPortfolio = async () => {
-      setIsLoading(true)
-      try {
-        const response = await fetch("/api/admin/portfolio")
-        if (!response.ok) throw new Error("Failed to fetch portfolio items")
-        const data = await response.json()
-        setItems(data)
-      } catch (error) {
-        console.error("Error:", error)
-        toast({
-          title: "Error",
-          description: "Failed to load portfolio items",
-          variant: "destructive",
-        })
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    fetchPortfolio()
-  }, [toast])
 
   useEffect(() => {
     if (!selectedItem) return
@@ -101,9 +55,7 @@ export default function PortfolioContent() {
             Project gallery
           </h2>
 
-          {isLoading ? (
-            <PortfolioSkeleton />
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
