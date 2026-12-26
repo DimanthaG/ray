@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -65,11 +64,8 @@ export default function ContactContent() {
   return (
     <div className="relative min-h-screen bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-          className="text-center mb-14 space-y-4 max-w-3xl mx-auto"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-3.5 duration-500 text-center mb-14 space-y-4 max-w-3xl mx-auto"
         >
           <p className="eyebrow-text">Direct Inquiries &amp; Consultations</p>
 
@@ -79,7 +75,7 @@ export default function ContactContent() {
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             Ready to explore trade exhibitions, certified Ceylon gemstones, higher education pathways, or retail partnerships? Send us a message below.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto items-start">
           {/* Form */}

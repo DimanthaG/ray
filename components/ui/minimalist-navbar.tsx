@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useCallback, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
@@ -217,7 +217,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
 
                 <AnimatePresence>
                   {activeDropdown === "about" && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: 6, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -246,7 +246,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
                           </Link>
                         )
                       })}
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </li>
@@ -276,7 +276,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
 
                 <AnimatePresence>
                   {activeDropdown === "businesses" && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: 6, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.98 }}
@@ -326,7 +326,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
                           </Link>
                         )
                       })}
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </li>
@@ -425,7 +425,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
       {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <m.div
             id="mobile-nav"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -640,7 +640,7 @@ export function MinimalistNavbar({ className }: MinimalistNavbarProps) {
                 </li>
               </ul>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

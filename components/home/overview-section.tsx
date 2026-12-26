@@ -1,5 +1,3 @@
-"use client"
-
 import { RaytronicsGroupLogo } from "@/components/ui/raytronics-group-logo"
 
 const highlights = [

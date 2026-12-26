@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { Toaster } from "@/components/ui/toaster";
 import { siteConfig, siteKeywords } from "./metadata";
 import "./globals.css";
@@ -83,13 +84,15 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <div className="relative min-h-screen flex flex-col">
-            <MinimalistNavbar />
-            <main className="flex-1 pt-[4.5rem] md:pt-20">
-              {children}
-            </main>
-            <Footer />
-          </div>
+          <MotionProvider>
+            <div className="relative min-h-screen flex flex-col">
+              <MinimalistNavbar />
+              <main className="flex-1 pt-[4.5rem] md:pt-20">
+                {children}
+              </main>
+              <Footer />
+            </div>
+          </MotionProvider>
           <Toaster />
         </ThemeProvider>
       </body>

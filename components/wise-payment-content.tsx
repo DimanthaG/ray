@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { useCallback, useState } from "react"
@@ -357,11 +356,8 @@ export default function WisePaymentContent({
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-16">
       <div className="container mx-auto px-4 py-16 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 text-center mb-12"
         >
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
             Pay via <span className="text-brand">Wise</span>
@@ -370,13 +366,10 @@ export default function WisePaymentContent({
             Send payment to Raytronics Lanka (PVT) LTD using Wise. Copy the bank
             details below or follow our step-by-step guide.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-5 mb-8"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 delay-100 fill-mode-backwards bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-2xl p-5 mb-8"
         >
           <div className="flex gap-3">
             <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -390,14 +383,11 @@ export default function WisePaymentContent({
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {hasSummary && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="bg-card border border-border/50 rounded-2xl p-6 md:p-8 mb-8"
+          <div
+            className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 delay-150 fill-mode-backwards bg-card border border-border/50 rounded-2xl p-6 md:p-8 mb-8"
           >
             <h2 className="text-xl font-bold mb-4">Payment summary</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -426,15 +416,12 @@ export default function WisePaymentContent({
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         )}
 
-        <motion.div
+        <div
           id="account-details"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-card border border-border/50 rounded-2xl p-6 md:p-8 mb-8 scroll-mt-24"
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 delay-200 fill-mode-backwards bg-card border border-border/50 rounded-2xl p-6 md:p-8 mb-8 scroll-mt-24"
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
@@ -484,13 +471,10 @@ export default function WisePaymentContent({
               {wiseRecipient.email}
             </a>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mb-8"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 [animation-delay:250ms] fill-mode-backwards mb-8"
           id="wise-guide"
         >
           <h2 className="text-2xl font-bold mb-4 text-center">Step-by-step guide</h2>
@@ -515,13 +499,10 @@ export default function WisePaymentContent({
           <div className="hidden md:block space-y-8">
             {wiseGuideSteps.map((step, index) => renderGuideStep(step, index))}
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 delay-300 fill-mode-backwards flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <Button asChild size="lg">
             <a
@@ -536,7 +517,7 @@ export default function WisePaymentContent({
           <Button asChild variant="outline" size="lg">
             <Link href="/contact">Contact us</Link>
           </Button>
-        </motion.div>
+        </div>
       </div>
 
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur-md p-3 md:hidden">

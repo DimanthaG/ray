@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence } from "framer-motion"
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -177,11 +177,6 @@ export default function TradeExpoRegistrationContent() {
     if (currentStep > 1) setCurrentStep(currentStep - 1)
   }
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  }
-
   return (
     <div className="min-h-screen bg-background">
       {/* Header Section */}
@@ -221,11 +216,8 @@ export default function TradeExpoRegistrationContent() {
       <div className="container mx-auto px-4 pb-16 space-y-20">
         
         {/* ==================== 1. GEM EXPO SECTION ==================== */}
-        <motion.section
-          initial="initial"
-          animate="animate"
-          variants={fadeInUp}
-          className="max-w-5xl mx-auto space-y-8"
+        <section
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 max-w-5xl mx-auto space-y-8"
         >
           <div className="text-center space-y-2.5">
             <p className="eyebrow-text">Gem &amp; Jewelry Trade Exhibition</p>
@@ -345,17 +337,14 @@ export default function TradeExpoRegistrationContent() {
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Divider */}
         <div className="max-w-5xl mx-auto border-t border-border/40" />
 
         {/* ==================== 2. META EXPO SECTION ==================== */}
-        <motion.section
-          initial="initial"
-          animate="animate"
-          variants={fadeInUp}
-          className="max-w-5xl mx-auto space-y-8"
+        <section
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 max-w-5xl mx-auto space-y-8"
         >
           <div className="text-center space-y-2.5">
             <p className="eyebrow-text">Trade &amp; Multi-Sector Expo</p>
@@ -475,17 +464,14 @@ export default function TradeExpoRegistrationContent() {
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
 
         {/* Divider */}
         <div className="max-w-5xl mx-auto border-t border-border/40" />
 
         {/* ==================== 3. EXHIBITION GALLERY SECTION ==================== */}
-        <motion.section
-          initial="initial"
-          animate="animate"
-          variants={fadeInUp}
-          className="max-w-5xl mx-auto space-y-8"
+        <section
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-5 duration-500 max-w-5xl mx-auto space-y-8"
         >
           <div className="text-center space-y-2.5">
             <p className="eyebrow-text">Exhibition Moments</p>
@@ -525,14 +511,14 @@ export default function TradeExpoRegistrationContent() {
               )
             })}
           </div>
-        </motion.section>
+        </section>
 
       </div>
 
       {/* Gallery Lightbox Modal */}
       <AnimatePresence>
         {selectedImageIndex !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -562,7 +548,7 @@ export default function TradeExpoRegistrationContent() {
               <ChevronLeft className="w-6 h-6" />
             </button>
 
-            <motion.div
+            <m.div
               key={selectedImageIndex}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -582,7 +568,7 @@ export default function TradeExpoRegistrationContent() {
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/75 text-white text-xs font-medium border border-white/10">
                 {selectedImageIndex + 1} / {galleryImages.length}
               </div>
-            </motion.div>
+            </m.div>
 
             <button
               type="button"
@@ -595,7 +581,7 @@ export default function TradeExpoRegistrationContent() {
             >
               <ChevronRight className="w-6 h-6" />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
