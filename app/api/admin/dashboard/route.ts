@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
-import { authOptions } from "@/lib/auth"
-import { supabase } from "@/lib/supabase"
+import { authOptions } from "../../auth/auth-options"
+import { createAdminClient } from "@/lib/supabase"
 
 export const dynamic = "force-dynamic"
 
@@ -13,14 +13,15 @@ export async function GET() {
       return new NextResponse("Unauthorized", { status: 401 })
     }
 
+    const supabase = createAdminClient()
     const [
-      { data: clients, error: clientsError },
-      { data: portfolio, error: portfolioError },
+      { count: clientsCount, error: clientsError },
+      { count: portfolioCount, error: portfolioError },
       { data: recentClients, error: recentClientsError },
       { data: recentPortfolio, error: recentPortfolioError },
     ] = await Promise.all([
-      supabase.from("clients").select("count").single(),
-      supabase.from("portfolio").select("count").single(),
+      supabase.from("clients").select("*", { count: "exact", head: true }),
+      supabase.from("portfolio").select("*", { count: "exact", head: true }),
       supabase
         .from("clients")
         .select()
@@ -59,8 +60,8 @@ export async function GET() {
     })
 
     return NextResponse.json({
-      totalClients: clients?.count || 0,
-      totalPortfolio: portfolio?.count || 0,
+      totalClients: clientsCount || 0,
+      totalPortfolio: portfolioCount || 0,
       recentActivity: recentActivity.slice(0, 5),
     })
   } catch (error) {
