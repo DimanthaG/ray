@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence, MotionConfig } from "framer-motion"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
@@ -180,172 +180,174 @@ export function HeroSection() {
   const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(currentSlide.whatsappMsg)}`
 
   return (
-    <section
-      className="relative isolate overflow-hidden min-h-screen bg-slate-950 flex flex-col justify-between group/hero mt-[-80px] pt-[80px]"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      aria-label="Featured Showcase Slider"
-    >
-      {/* Slide Background Images with Smooth Crossfade */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-slate-950">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide.id}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={currentSlide.image}
-              alt={currentSlide.title}
-              fill
-              priority
-              className="object-cover object-center filter brightness-[0.85] contrast-105"
-            />
-
-            {/* Readability blur over the left side (where the text sits), fading out to full clarity on the right */}
-            <div
+    <MotionConfig reducedMotion="user">
+      <section
+        className="relative isolate overflow-hidden min-h-screen bg-slate-950 flex flex-col justify-between group/hero mt-[-80px] pt-[80px]"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        aria-label="Featured Showcase Slider"
+      >
+        {/* Slide Background Images with Smooth Crossfade */}
+        <div className="absolute inset-0 z-0 overflow-hidden bg-slate-950">
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={currentSlide.id}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
               className="absolute inset-0"
-              style={{
-                backdropFilter: "blur(10px)",
-                WebkitBackdropFilter: "blur(10px)",
-                maskImage: "linear-gradient(to right, black 0%, black 35%, transparent 70%)",
-                WebkitMaskImage: "linear-gradient(to right, black 0%, black 35%, transparent 70%)",
-              }}
-            />
+            >
+              <Image
+                src={currentSlide.image}
+                alt={currentSlide.title}
+                fill
+                priority
+                className="object-cover object-center filter brightness-[0.85] contrast-105"
+              />
 
-            {/* Smooth dark gradient under the text for crisp readability and seamless blending */}
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/70 to-transparent"
-              style={{
-                maskImage: "linear-gradient(to right, black 0%, black 42%, transparent 72%)",
-                WebkitMaskImage: "linear-gradient(to right, black 0%, black 42%, transparent 72%)",
-              }}
-            />
+              {/* Readability blur over the left side (where the text sits), fading out to full clarity on the right */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  backdropFilter: "blur(10px)",
+                  WebkitBackdropFilter: "blur(10px)",
+                  maskImage: "linear-gradient(to right, black 0%, black 35%, transparent 70%)",
+                  WebkitMaskImage: "linear-gradient(to right, black 0%, black 35%, transparent 70%)",
+                }}
+              />
 
-            {/* Subtle bottom fade so the controls bar still reads well */}
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950 to-transparent" />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+              {/* Smooth dark gradient under the text for crisp readability and seamless blending */}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/70 to-transparent"
+                style={{
+                  maskImage: "linear-gradient(to right, black 0%, black 42%, transparent 72%)",
+                  WebkitMaskImage: "linear-gradient(to right, black 0%, black 42%, transparent 72%)",
+                }}
+              />
 
-      {/* Main Slide Content Area */}
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 py-10 md:py-16 relative z-10 flex-1 flex flex-col justify-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide.id}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-4xl text-left text-white space-y-5 flex flex-col items-start"
-          >
-            {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight text-white leading-[1.15] drop-shadow-md text-left">
-              {currentSlide.title}
-              {currentSlide.titleLine2 && (
-                <>
-                  <br />
-                  <span className="text-amber-400">{currentSlide.titleLine2}</span>
-                </>
-              )}
-            </h1>
+              {/* Subtle bottom fade so the controls bar still reads well */}
+              <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-950 to-transparent" />
+            </m.div>
+          </AnimatePresence>
+        </div>
 
-            {/* Subtitle */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl font-medium leading-relaxed drop-shadow text-left">
-              {currentSlide.subtitle}
-            </p>
+        {/* Main Slide Content Area */}
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 py-10 md:py-16 relative z-10 flex-1 flex flex-col justify-center">
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={currentSlide.id}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+              transition={{ duration: 0.5 }}
+              className="max-w-4xl text-left text-white space-y-5 flex flex-col items-start"
+            >
+              {/* Headline */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-heading tracking-tight text-white leading-[1.15] drop-shadow-md text-left">
+                {currentSlide.title}
+                {currentSlide.titleLine2 && (
+                  <>
+                    <br />
+                    <span className="text-amber-400">{currentSlide.titleLine2}</span>
+                  </>
+                )}
+              </h1>
 
-            {/* If Gem Expo slide, show live countdown timer! */}
-            {currentSlide.isExpo && <ExpoCountdown />}
+              {/* Subtitle */}
+              <p className="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl font-medium leading-relaxed drop-shadow text-left">
+                {currentSlide.subtitle}
+              </p>
 
-            {/* Slide Description */}
-            <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed text-left">
-              {currentSlide.description}
-            </p>
+              {/* If Gem Expo slide, show live countdown timer! */}
+              {currentSlide.isExpo && <ExpoCountdown />}
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-start gap-4 pt-4 w-full sm:w-auto">
-              {/* WhatsApp Button linking with specific message */}
-              <Button
-                asChild
-                size="lg"
-                className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg hover:shadow-emerald-600/30 transition-all duration-300 group/wa"
-              >
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2.5"
-                >
-                  <WhatsAppIcon className="w-5 h-5 text-white" />
-                  <span>{currentSlide.whatsappText}</span>
-                  <ArrowRight className="w-4 h-4 group-hover/wa:translate-x-1 transition-transform" />
-                </a>
-              </Button>
+              {/* Slide Description */}
+              <p className="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed text-left">
+                {currentSlide.description}
+              </p>
 
-              {/* Secondary Action Button */}
-              {currentSlide.isExternal ? (
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-start gap-4 pt-4 w-full sm:w-auto">
+                {/* WhatsApp Button linking with specific message */}
                 <Button
                   asChild
-                  variant="outline"
                   size="lg"
-                  className="w-full sm:w-auto border-white/30 bg-slate-900/60 backdrop-blur-md text-white hover:bg-white/20 hover:border-white text-base rounded-xl"
+                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg hover:shadow-emerald-600/30 transition-all duration-300 group/wa"
                 >
                   <a
-                    href={currentSlide.secondaryBtnLink}
+                    href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2"
+                    className="flex items-center justify-center gap-2.5"
                   >
-                    <span>{currentSlide.secondaryBtnText}</span>
-                    <ExternalLink className="w-4 h-4" />
+                    <WhatsAppIcon className="w-5 h-5 text-white" />
+                    <span>{currentSlide.whatsappText}</span>
+                    <ArrowRight className="w-4 h-4 group-hover/wa:translate-x-1 transition-transform" />
                   </a>
                 </Button>
-              ) : (
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto border-white/30 bg-slate-900/60 backdrop-blur-md text-white hover:bg-white/20 hover:border-white text-base rounded-xl"
-                >
-                  <Link href={currentSlide.secondaryBtnLink} className="flex items-center justify-center gap-2">
-                    <span>{currentSlide.secondaryBtnText}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              )}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
 
-      {/* Slider Controls Bar */}
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 py-4 relative z-20 flex items-center justify-center">
-        {/* Slide Indicators / Thumbnails */}
-        <div className="flex items-center gap-2.5 sm:gap-4">
-          {slides.map((slide, idx) => {
-            const active = idx === currentIndex
-            return (
-              <button
-                key={slide.id}
-                onClick={() => setCurrentIndex(idx)}
-                className={`transition-all duration-300 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${
-                  active
-                    ? "bg-amber-400 text-slate-950 shadow-md scale-105"
-                    : "bg-white/10 text-slate-300 hover:bg-white/20"
-                }`}
-                aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
-              >
-                <span className="w-2 h-2 rounded-full bg-current" />
-                <span className="hidden sm:inline">{slide.navLabel}</span>
-              </button>
-            )
-          })}
+                {/* Secondary Action Button */}
+                {currentSlide.isExternal ? (
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="w-full sm:w-auto border-white/30 bg-slate-900/60 backdrop-blur-md text-white hover:bg-white/20 hover:border-white text-base rounded-xl"
+                  >
+                    <a
+                      href={currentSlide.secondaryBtnLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2"
+                    >
+                      <span>{currentSlide.secondaryBtnText}</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </Button>
+                ) : (
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="w-full sm:w-auto border-white/30 bg-slate-900/60 backdrop-blur-md text-white hover:bg-white/20 hover:border-white text-base rounded-xl"
+                  >
+                    <Link href={currentSlide.secondaryBtnLink} className="flex items-center justify-center gap-2">
+                      <span>{currentSlide.secondaryBtnText}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            </m.div>
+          </AnimatePresence>
         </div>
-      </div>
-    </section>
+
+        {/* Slider Controls Bar */}
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 py-4 relative z-20 flex items-center justify-center">
+          {/* Slide Indicators / Thumbnails */}
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            {slides.map((slide, idx) => {
+              const active = idx === currentIndex
+              return (
+                <button
+                  key={slide.id}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`transition-all duration-300 flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold ${
+                    active
+                      ? "bg-amber-400 text-slate-950 shadow-md scale-105"
+                      : "bg-white/10 text-slate-300 hover:bg-white/20"
+                  }`}
+                  aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
+                >
+                  <span className="w-2 h-2 rounded-full bg-current" />
+                  <span className="hidden sm:inline">{slide.navLabel}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    </MotionConfig>
   )
 }

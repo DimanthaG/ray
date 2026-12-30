@@ -1,5 +1,3 @@
-"use client"
-
 import Image from "next/image"
 import { partnerLogos } from "@/lib/site-content"
 

@@ -1,7 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { motion } from "framer-motion"
 import Link from "next/link"
 import {
   Globe,
@@ -44,11 +43,8 @@ export default function AgentsContent() {
     <div className="relative min-h-screen bg-background py-14 md:py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-5 mb-12"
+        <div
+          className="motion-safe:animate-in motion-safe:slide-in-from-bottom-3.5 duration-500 text-center max-w-3xl mx-auto space-y-5 mb-12"
         >
           <p className="eyebrow-text">Authorized Regional Network • Sri Lanka</p>
 
@@ -76,7 +72,7 @@ export default function AgentsContent() {
               <span>Official Representatives</span>
             </span>
           </div>
-        </motion.div>
+        </div>
 
         {/* Filter & Search Bar */}
         <div className="max-w-6xl mx-auto mb-10 rounded-2xl bg-card border border-border p-5 sm:p-6 shadow-editorial space-y-5">
@@ -145,12 +141,10 @@ export default function AgentsContent() {
               const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`
 
               return (
-                <motion.article
+                <article
                   key={agent.code}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.04, ease: [0.23, 1, 0.32, 1] }}
-                  className="group relative overflow-hidden rounded-2xl bg-card border border-border hover:border-[#000842]/35 p-6 shadow-editorial transition-[border-color,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+                  style={{ animationDelay: `${index * 40}ms` }}
+                  className="motion-safe:animate-in motion-safe:slide-in-from-bottom-3.5 fill-mode-backwards group relative overflow-hidden rounded-2xl bg-card border border-border hover:border-[#000842]/35 p-6 shadow-editorial transition-[border-color,transform] duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
                 >
                   {/* Signature navy top accent bar */}
                   <div className="absolute inset-x-0 top-0 h-[3px] bg-[#000842]" />
@@ -286,7 +280,7 @@ export default function AgentsContent() {
                     </span>
                     <span className="font-mono">Since {agent.letterDate}</span>
                   </div>
-                </motion.article>
+                </article>
               )
             })}
           </div>
