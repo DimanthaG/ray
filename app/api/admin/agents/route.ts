@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server"
+import { revalidatePath } from "next/cache"
 import { getServerSession } from "next-auth"
 import { authOptions } from "../../auth/auth-options"
 import { createAdminClient, type Agent } from "@/lib/supabase"
+
+export const dynamic = "force-dynamic"
 
 export async function GET() {
   try {
@@ -19,7 +22,7 @@ export async function GET() {
     if (error) {
       console.error("[AGENTS_GET] Supabase error:", error)
       return NextResponse.json(
-        { error: error.message, details: error },
+        { error: error.message },
         { status: 500 }
       )
     }
@@ -28,7 +31,7 @@ export async function GET() {
   } catch (error: any) {
     console.error("[AGENTS_GET]", error)
     return NextResponse.json(
-      { error: error?.message || "Internal Error", details: error },
+      { error: error?.message || "Internal Error" },
       { status: 500 }
     )
   }
@@ -101,7 +104,6 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { 
           error: error.message, 
-          details: error,
           hint: error.code === '42P01' ? 'The agents table does not exist. Please run the SQL schema first.' : 
                 error.code === '42501' ? 'Permission denied. Check RLS policies.' : 
                 'Check the error details above.'
@@ -110,11 +112,14 @@ export async function POST(req: Request) {
       )
     }
 
+    // This code may already be cached as "not found"
+    revalidatePath(`/agent/${agent.qr_code}`)
+
     return NextResponse.json(agent)
   } catch (error: any) {
     console.error("[AGENTS_POST]", error)
     return NextResponse.json(
-      { error: error?.message || "Internal Error", details: error },
+      { error: error?.message || "Internal Error" },
       { status: 500 }
     )
   }
@@ -135,24 +140,29 @@ export async function DELETE(req: Request) {
     }
 
     const supabase = createAdminClient()
-    const { error } = await supabase
+    const { data: deleted, error } = await supabase
       .from('agents')
       .delete()
       .eq('id', parseInt(id))
+      .select('qr_code')
 
     if (error) {
       console.error("[AGENTS_DELETE] Supabase error:", error)
       return NextResponse.json(
-        { error: error.message, details: error },
+        { error: error.message },
         { status: 500 }
       )
+    }
+
+    for (const { qr_code } of deleted ?? []) {
+      revalidatePath(`/agent/${qr_code}`)
     }
 
     return NextResponse.json({ message: "Agent deleted successfully" })
   } catch (error: any) {
     console.error("[AGENTS_DELETE]", error)
     return NextResponse.json(
-      { error: error?.message || "Internal Error", details: error },
+      { error: error?.message || "Internal Error" },
       { status: 500 }
     )
   }
