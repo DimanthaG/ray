@@ -115,6 +115,7 @@ export default function AboutContent() {
                         src={agent.imageUrl}
                         alt={agent.name}
                         fill
+                        sizes="164px"
                         className="object-cover object-top"
                       />
                     </div>
